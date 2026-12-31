@@ -1,0 +1,852 @@
+/* ============================================================
+   SEM 6 IT TIMETABLE — SPIDER-VERSE EDITION
+   Interactive Logic, Live Widget Engine, PWA & Character Filter
+   ============================================================ */
+
+(() => {
+  const STORAGE_KEY = 'sem6_spiderverse_prefs_v2';
+
+  const DEFAULT_PREFS = {
+    batch: '1D08',
+    pe: 'DMBI',
+    oeName: 'Supply Chain Management',
+    oeRoom: 'Batch A',
+    sfx: true
+  };
+
+  let prefs = loadPrefs();
+  let activeView = 'week';
+  let activeDay = getTodayName();
+  let activeHeroFilter = null;
+  let previewOverride = null; // { day: 'Monday', minutes: 675 }
+  let deferredInstallPrompt = null;
+
+  function loadPrefs() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      return { ...DEFAULT_PREFS, ...saved };
+    } catch {
+      return { ...DEFAULT_PREFS };
+    }
+  }
+
+  function savePrefs() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
+  }
+
+  function getNow() {
+    if (previewOverride) {
+      return {
+        day: previewOverride.day,
+        minutes: previewOverride.minutes,
+        isPreview: true
+      };
+    }
+    const d = new Date();
+    const jsDay = d.getDay(); // 0=Sun..6=Sat
+    const dayMap = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    return {
+      day: dayMap[jsDay],
+      minutes: d.getHours() * 60 + d.getMinutes(),
+      isPreview: false
+    };
+  }
+
+  function getTodayName() {
+    const jsDay = new Date().getDay();
+    const dayMap = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const name = dayMap[jsDay];
+    return DAYS.includes(name) ? name : 'Monday';
+  }
+
+  function formatMinutes(totalMin) {
+    const h24 = Math.floor(totalMin / 60) % 24;
+    const m = totalMin % 60;
+    const suffix = h24 >= 12 ? 'PM' : 'AM';
+    const h12 = h24 % 12 || 12;
+    return `${h12}:${String(m).padStart(2, '0')} ${suffix}`;
+  }
+
+  function shortOE(name) {
+    if (!name) return 'OE';
+    const lower = name.toLowerCase();
+    if (lower.includes('supply chain')) return 'SCM';
+    const words = name.trim().split(/\s+/);
+    if (words.length === 1) return words[0].slice(0, 6).toUpperCase();
+    return words.map(w => w[0]).join('').slice(0, 5).toUpperCase();
+  }
+
+  // Resolve a schedule entry into a display object for the user's current batch & PE
+  function resolveEntry(entry) {
+    const startSlot = TIME_SLOTS[entry.slotStart];
+    const endSlot = TIME_SLOTS[entry.slotEnd];
+    const timeRange = `${startSlot.label.split('–')[0].trim()} – ${endSlot.label.split('–')[1].trim()}`;
+
+    let subjKey = entry.subject;
+    let room = entry.room || '';
+    let faculty = entry.faculty || '';
+    let isLab = entry.kind === 'lab' || entry.kind === 'electiveLab' || entry.subject === 'OE_LAB' || entry.subject === 'MINOR_LAB';
+    let extraNote = entry.note || '';
+
+    if (entry.kind === 'elective') {
+      const pick = entry.elective[prefs.pe];
+      if (!pick) return null;
+      subjKey = pick.subject;
+      room = pick.room;
+      faculty = pick.faculty;
+    } else if (entry.kind === 'lab') {
+      const pick = entry.batches[prefs.batch];
+      if (!pick) return null;
+      subjKey = pick.subject;
+      room = pick.room;
+      faculty = pick.faculty;
+      if (entry.electiveNote) extraNote = entry.electiveNote;
+    } else if (entry.kind === 'electiveLab') {
+      const pick = entry.electiveLabs[prefs.pe];
+      if (!pick) return null;
+      subjKey = pick.subject;
+      room = pick.room;
+      faculty = pick.faculty;
+      extraNote = `Batch ${pick.batch} · PE Lab`;
+    }
+
+    const base = SUBJECTS[subjKey];
+    if (!base) return null;
+
+    const isOE = subjKey === 'OE' || subjKey === 'OE_LAB';
+    const displayName = subjKey === 'OE'
+      ? (prefs.oeName || base.name)
+      : subjKey === 'OE_LAB'
+        ? `${shortOE(prefs.oeName)} Lab`
+        : base.name;
+
+    const displayShort = subjKey === 'OE'
+      ? `${shortOE(prefs.oeName)} (OE)`
+      : subjKey === 'OE_LAB'
+        ? `${shortOE(prefs.oeName)} LAB`
+        : base.short;
+
+    if (isOE && prefs.oeRoom) {
+      room = subjKey === 'OE' ? prefs.oeRoom : room;
+    }
+
+    return {
+      ...entry,
+      subjKey,
+      code: base.code,
+      name: displayName,
+      short: displayShort,
+      ltpc: base.ltpc,
+      credits: base.credits,
+      type: base.type,
+      theme: base.theme,
+      hero: base.hero,
+      isLab,
+      room: room || base.defaultRoom,
+      faculty,
+      facultyFull: faculty ? (FACULTY[faculty] || faculty) : 'As Announced',
+      startMin: startSlot.startMin,
+      endMin: endSlot.endMin,
+      timeRange,
+      extraNote
+    };
+  }
+
+  function getResolvedDay(day) {
+    if (!SCHEDULE[day]) return [];
+    return SCHEDULE[day].map(resolveEntry).filter(Boolean).sort((a, b) => a.startMin - b.startMin);
+  }
+
+  // Visual Comic SFX Pop
+  function popSFX(text, color, clientX, clientY) {
+    if (!prefs.sfx) return;
+    const layer = document.getElementById('sfxLayer');
+    const el = document.createElement('div');
+    el.className = 'sfx-pop';
+    el.textContent = text;
+    el.style.setProperty('--sfx-color', color || '#e23636');
+    const x = clientX || window.innerWidth * 0.5;
+    const y = clientY || window.innerHeight * 0.35;
+    el.style.left = `${Math.max(80, Math.min(window.innerWidth - 80, x))}px`;
+    el.style.top = `${Math.max(80, Math.min(window.innerHeight - 80, y))}px`;
+    layer.appendChild(el);
+    setTimeout(() => el.remove(), 900);
+  }
+
+  // Render subtle floating embers/sparks
+  function initEmbers() {
+    const container = document.getElementById('bgEmbers');
+    const colors = ['#e23636', '#38bdf8', '#f59e0b', '#10b981'];
+    for (let i = 0; i < 18; i++) {
+      const dot = document.createElement('span');
+      dot.className = 'ember';
+      const size = 2 + Math.random() * 4;
+      dot.style.width = `${size}px`;
+      dot.style.height = `${size}px`;
+      dot.style.left = `${Math.random() * 100}%`;
+      dot.style.background = colors[i % colors.length];
+      dot.style.boxShadow = `0 0 8px ${colors[i % colors.length]}`;
+      dot.style.animationDuration = `${11 + Math.random() * 14}s`;
+      dot.style.animationDelay = `${Math.random() * -20}s`;
+      container.appendChild(dot);
+    }
+  }
+
+  // Parallax mouse drift for desktop backdrop
+  function initParallax() {
+    const bgArt = document.getElementById('bgArt');
+    if (window.matchMedia('(pointer: fine)').matches) {
+      window.addEventListener('pointermove', (e) => {
+        const dx = ((e.clientX / window.innerWidth) - 0.5) * -14;
+        const dy = ((e.clientY / window.innerHeight) - 0.5) * -10;
+        bgArt.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(1.06)`;
+      }, { passive: true });
+    }
+  }
+
+  // Render Header Pills
+  function renderHeaderPills() {
+    document.getElementById('pillBatch').textContent = prefs.batch;
+    document.getElementById('pillPE').textContent = prefs.pe;
+    document.getElementById('pillOE').textContent = shortOE(prefs.oeName);
+  }
+
+  // Render Character Side Rail
+  function renderHeroRail() {
+    const container = document.getElementById('heroCards');
+    const clearBtn = document.getElementById('btnClearHero');
+    container.innerHTML = '';
+
+    Object.values(HERO_CHARACTERS).forEach((hero) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `hero-card${activeHeroFilter === hero.id ? ' active' : ''}`;
+      btn.style.setProperty('--hero-color', hero.color);
+      btn.innerHTML = `
+        <img src="${hero.img}" alt="${hero.name}" loading="lazy" />
+        <div class="hero-card-info">
+          <div class="hero-name">${hero.name}</div>
+          <div class="hero-sub">${hero.tagline}</div>
+        </div>
+      `;
+      btn.addEventListener('click', (e) => {
+        if (activeHeroFilter === hero.id) {
+          activeHeroFilter = null;
+        } else {
+          activeHeroFilter = hero.id;
+          popSFX(hero.sfx, hero.color, e.clientX, e.clientY);
+        }
+        renderHeroRail();
+        renderWeeklyGrid();
+        renderDayTimeline();
+      });
+      container.appendChild(btn);
+    });
+
+    clearBtn.hidden = !activeHeroFilter;
+  }
+
+  // Render Weekly Matrix Grid
+  function renderWeeklyGrid() {
+    const grid = document.getElementById('ttGrid');
+    grid.innerHTML = '';
+    const now = getNow();
+
+    // Top-left corner
+    const corner = document.createElement('div');
+    corner.className = 'tt-corner';
+    corner.textContent = 'TIME';
+    grid.appendChild(corner);
+
+    // Day Headers
+    DAYS.forEach((day) => {
+      const dh = document.createElement('div');
+      dh.className = `tt-day-head${now.day === day ? ' is-today' : ''}`;
+      dh.textContent = DAY_SHORT[day];
+      grid.appendChild(dh);
+    });
+
+    // Track occupied cells per day
+    const occupied = {};
+    DAYS.forEach((d) => { occupied[d] = new Set(); });
+    const resolvedByDay = {};
+    DAYS.forEach((d) => { resolvedByDay[d] = getResolvedDay(d); });
+
+    let cardAnimIdx = 0;
+
+    TIME_SLOTS.forEach((slot, rowIdx) => {
+      const gridRow = rowIdx + 2; // row 1 is headers
+
+      // Time cell
+      const tc = document.createElement('div');
+      tc.className = 'tt-time-cell';
+      tc.style.gridColumn = '1';
+      tc.style.gridRow = String(gridRow);
+      const [sPart, ePart] = slot.label.split('–').map(s => s.trim());
+      tc.innerHTML = `<div>${sPart.replace(' AM', '').replace(' PM', '')}</div><div class="t-sub">${ePart}</div>`;
+      grid.appendChild(tc);
+
+      // Break row spans across all days
+      if (slot.isBreak) {
+        const br = document.createElement('div');
+        br.className = 'tt-break-row';
+        br.style.gridRow = String(gridRow);
+        br.innerHTML = '🍕 LUNCH &amp; RECHARGE BREAK · 12:40 – 1:25 PM';
+        grid.appendChild(br);
+        return;
+      }
+
+      DAYS.forEach((day, dayIdx) => {
+        if (occupied[day].has(rowIdx)) return;
+
+        const entry = resolvedByDay[day].find(e => e.slotStart === rowIdx);
+        const col = dayIdx + 2;
+
+        if (!entry) {
+          const empty = document.createElement('div');
+          empty.className = 'tt-empty';
+          empty.style.gridColumn = String(col);
+          empty.style.gridRow = String(gridRow);
+          grid.appendChild(empty);
+          return;
+        }
+
+        const span = entry.slotEnd - entry.slotStart + 1;
+        for (let r = entry.slotStart; r <= entry.slotEnd; r++) {
+          occupied[day].add(r);
+        }
+
+        const isLive = now.day === day && now.minutes >= entry.startMin && now.minutes < entry.endMin;
+        const hero = HERO_CHARACTERS[entry.hero];
+        const filteredOut = activeHeroFilter && entry.hero !== activeHeroFilter;
+        const highlighted = activeHeroFilter && entry.hero === activeHeroFilter;
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `tt-card theme-${entry.theme}${isLive ? ' is-live' : ''}${filteredOut ? ' dimmed' : ''}${highlighted ? ' highlighted' : ''}`;
+        card.style.gridColumn = String(col);
+        card.style.gridRow = `${gridRow} / span ${span}`;
+        card.style.animationDelay = `${Math.min(cardAnimIdx * 24, 380)}ms`;
+        cardAnimIdx++;
+
+        card.innerHTML = `
+          <div class="card-top">
+            <span class="card-kind${entry.isLab ? ' is-lab' : ''}">${entry.isLab ? 'LAB' : 'LECT'}</span>
+            ${isLive ? '<span class="live-chip">LIVE</span>' : ''}
+            <img class="card-hero-dot" src="${hero.img}" alt="${hero.name}" />
+          </div>
+          <div class="card-title">${entry.short}</div>
+          <div class="card-meta">
+            <span>${entry.faculty || entry.type}</span>
+            <span class="card-room">${entry.room}</span>
+          </div>
+        `;
+        card.addEventListener('click', (e) => {
+          popSFX(hero.sfx, hero.color, e.clientX, e.clientY);
+          openDetailModal(entry, day);
+        });
+        grid.appendChild(card);
+      });
+    });
+  }
+
+  // Render Day Tabs & Agenda Timeline
+  function renderDayTabs() {
+    const tabs = document.getElementById('dayTabs');
+    tabs.innerHTML = '';
+    const today = getNow().day;
+
+    DAYS.forEach((day) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `day-tab${activeDay === day ? ' active' : ''}${today === day ? ' is-today' : ''}`;
+      btn.textContent = DAY_SHORT[day];
+      btn.addEventListener('click', () => {
+        activeDay = day;
+        renderDayTabs();
+        renderDayTimeline();
+      });
+      tabs.appendChild(btn);
+    });
+  }
+
+  function renderDayTimeline() {
+    const wrap = document.getElementById('dayTimeline');
+    wrap.innerHTML = '';
+    const items = getResolvedDay(activeDay);
+    const now = getNow();
+
+    if (!items.length) {
+      wrap.innerHTML = '<div class="agenda-break">No classes scheduled! Time to recharge.</div>';
+      return;
+    }
+
+    let breakInserted = false;
+    items.forEach((entry, idx) => {
+      if (!breakInserted && entry.startMin >= 805) {
+        const br = document.createElement('div');
+        br.className = 'agenda-break';
+        br.textContent = '🍕 BREAK · 12:40 PM – 1:25 PM';
+        wrap.appendChild(br);
+        breakInserted = true;
+      }
+
+      const hero = HERO_CHARACTERS[entry.hero];
+      const isLive = now.day === activeDay && now.minutes >= entry.startMin && now.minutes < entry.endMin;
+      const filteredOut = activeHeroFilter && entry.hero !== activeHeroFilter;
+
+      const card = document.createElement('div');
+      card.className = `agenda-card theme-${entry.theme}${isLive ? ' is-live' : ''}`;
+      card.style.animationDelay = `${idx * 45}ms`;
+      if (filteredOut) {
+        card.style.opacity = '0.28';
+        card.style.filter = 'grayscale(0.7)';
+      }
+
+      card.innerHTML = `
+        <div class="agenda-time">
+          ${formatMinutes(entry.startMin)}
+          <span>to ${formatMinutes(entry.endMin)}</span>
+        </div>
+        <div class="agenda-body">
+          <h4>${entry.name} ${isLive ? '<span style="font-size:0.68rem;background:#fff;color:#b91c1c;padding:2px 6px;border-radius:4px;margin-left:6px;">LIVE</span>' : ''}</h4>
+          <p>${entry.isLab ? 'LAB' : 'Lecture'} · Room <strong>${entry.room}</strong> · ${entry.facultyFull}</p>
+        </div>
+        <img class="agenda-avatar" src="${hero.img}" alt="${hero.name}" />
+      `;
+      card.addEventListener('click', (e) => {
+        popSFX(hero.sfx, hero.color, e.clientX, e.clientY);
+        openDetailModal(entry, activeDay);
+      });
+      wrap.appendChild(card);
+    });
+  }
+
+  // Live Status Engine + Compact Phone Widget Renderer
+  function updateLiveStatus() {
+    const now = getNow();
+    const todayClasses = getResolvedDay(now.day);
+    const clockEl = document.getElementById('liveClock');
+    clockEl.textContent = `${now.day.slice(0, 3).toUpperCase()} · ${formatMinutes(now.minutes)}${now.isPreview ? ' (PREVIEW)' : ''}`;
+
+    const badge = document.getElementById('liveStatusBadge');
+    const statusText = document.getElementById('liveStatusText');
+    const liveSubj = document.getElementById('liveSubject');
+    const liveMeta = document.getElementById('liveSubmeta');
+    const liveHeroImg = document.getElementById('liveHeroImg');
+    const progressWrap = document.getElementById('liveProgressWrap');
+    const progressBar = document.getElementById('liveProgressBar');
+
+    const nextTitle = document.getElementById('nextTitle');
+    const nextMeta = document.getElementById('nextMeta');
+
+    // Widget elements
+    document.getElementById('wBatch').textContent = prefs.batch;
+    document.getElementById('wDayChip').textContent = now.day === 'Sunday' ? 'SUN' : DAY_SHORT[now.day];
+    document.getElementById('wElectiveSummary').textContent = `PE: ${prefs.pe} · OE: ${shortOE(prefs.oeName)}`;
+    const wNowLabel = document.getElementById('wNowLabel');
+    const wNowTitle = document.getElementById('wNowTitle');
+    const wNowMeta = document.getElementById('wNowMeta');
+    const wProgTrack = document.getElementById('wProgressTrack');
+    const wProgFill = document.getElementById('wProgressFill');
+    const wBg = document.getElementById('widgetHeroBg');
+    const wList = document.getElementById('wMissionList');
+
+    const current = todayClasses.find(c => now.minutes >= c.startMin && now.minutes < c.endMin);
+    const isBreakNow = now.day !== 'Sunday' && now.minutes >= 760 && now.minutes < 805;
+    const upcoming = todayClasses.filter(c => c.startMin > now.minutes);
+    const next = upcoming[0] || null;
+
+    if (current) {
+      const hero = HERO_CHARACTERS[current.hero];
+      const elapsed = now.minutes - current.startMin;
+      const total = current.endMin - current.startMin;
+      const pct = Math.max(4, Math.min(100, Math.round((elapsed / total) * 100)));
+      const minsLeft = current.endMin - now.minutes;
+
+      badge.className = 'status-badge';
+      statusText.textContent = `LIVE NOW · ${minsLeft}m LEFT`;
+      liveSubj.textContent = current.name;
+      liveMeta.innerHTML = `<span>${current.isLab ? 'LAB' : 'LECTURE'}</span> · <span>Room <strong>${current.room}</strong></span> · <span>${current.facultyFull}</span>`;
+      liveHeroImg.src = hero.img;
+      progressWrap.hidden = false;
+      progressBar.style.width = `${pct}%`;
+
+      wNowLabel.textContent = `LIVE NOW · ${minsLeft} MIN LEFT`;
+      wNowTitle.textContent = current.short;
+      wNowMeta.textContent = `${current.room} · ${current.facultyFull} · ${current.timeRange}`;
+      wProgTrack.hidden = false;
+      wProgFill.style.width = `${pct}%`;
+      wBg.style.backgroundImage = `url('${hero.img}')`;
+    } else if (isBreakNow) {
+      badge.className = 'status-badge is-break';
+      statusText.textContent = `BREAK · ${805 - now.minutes}m LEFT`;
+      liveSubj.textContent = 'Lunch & Recharge Break';
+      liveMeta.textContent = '12:40 PM – 1:25 PM · Refuel for afternoon labs!';
+      liveHeroImg.src = HERO_CHARACTERS.spiderman.img;
+      progressWrap.hidden = false;
+      progressBar.style.width = `${Math.round(((now.minutes - 760) / 45) * 100)}%`;
+
+      wNowLabel.textContent = `BREAK · ${805 - now.minutes}m LEFT`;
+      wNowTitle.textContent = 'LUNCH BREAK';
+      wNowMeta.textContent = '12:40 – 1:25 PM';
+      wProgTrack.hidden = false;
+      wProgFill.style.width = `${Math.round(((now.minutes - 760) / 45) * 100)}%`;
+      wBg.style.backgroundImage = `url('${HERO_CHARACTERS.spiderman.img}')`;
+    } else if (now.day === 'Sunday') {
+      badge.className = 'status-badge is-idle';
+      statusText.textContent = 'WEEKEND';
+      liveSubj.textContent = 'No Classes Today';
+      liveMeta.textContent = 'Sunday rest day — check Monday preview to gear up!';
+      liveHeroImg.src = HERO_CHARACTERS.ironman.img;
+      progressWrap.hidden = true;
+
+      wNowLabel.textContent = 'SUNDAY OFF';
+      wNowTitle.textContent = 'NO CLASSES';
+      wNowMeta.textContent = 'Next mission begins Monday 10:55 AM';
+      wProgTrack.hidden = true;
+      wBg.style.backgroundImage = `url('${HERO_CHARACTERS.ironman.img}')`;
+    } else if (next) {
+      const hero = HERO_CHARACTERS[next.hero];
+      const wait = next.startMin - now.minutes;
+      badge.className = 'status-badge is-idle';
+      statusText.textContent = `FREE · NEXT IN ${wait >= 60 ? `${Math.floor(wait / 60)}h ${wait % 60}m` : `${wait}m`}`;
+      liveSubj.textContent = `Up Next: ${next.name}`;
+      liveMeta.innerHTML = `<span>${formatMinutes(next.startMin)}</span> · <span>Room <strong>${next.room}</strong></span> · <span>${next.facultyFull}</span>`;
+      liveHeroImg.src = hero.img;
+      progressWrap.hidden = true;
+
+      wNowLabel.textContent = `UP NEXT IN ${wait >= 60 ? `${Math.floor(wait / 60)}h ${wait % 60}m` : `${wait}m`}`;
+      wNowTitle.textContent = next.short;
+      wNowMeta.textContent = `${formatMinutes(next.startMin)} · Room ${next.room}`;
+      wProgTrack.hidden = true;
+      wBg.style.backgroundImage = `url('${hero.img}')`;
+    } else {
+      badge.className = 'status-badge is-idle';
+      statusText.textContent = 'DONE FOR TODAY';
+      liveSubj.textContent = 'All Classes Completed!';
+      liveMeta.textContent = 'Great work today. See you next session!';
+      liveHeroImg.src = HERO_CHARACTERS.doom.img;
+      progressWrap.hidden = true;
+
+      wNowLabel.textContent = 'MISSION COMPLETE';
+      wNowTitle.textContent = 'ALL DONE!';
+      wNowMeta.textContent = `Batch ${prefs.batch} wrapped up for ${now.day}`;
+      wProgTrack.hidden = true;
+      wBg.style.backgroundImage = `url('${HERO_CHARACTERS.doom.img}')`;
+    }
+
+    // Next-up sidebar box
+    if (current && next) {
+      nextTitle.textContent = `${next.short} (${next.room})`;
+      nextMeta.textContent = `${formatMinutes(next.startMin)} · ${next.faculty || next.type}`;
+    } else if (!current && upcoming.length > 1) {
+      const after = upcoming[1];
+      nextTitle.textContent = `${after.short} (${after.room})`;
+      nextMeta.textContent = `${formatMinutes(after.startMin)} · ${after.faculty || after.type}`;
+    } else if (now.day === 'Sunday') {
+      const monFirst = getResolvedDay('Monday')[0];
+      nextTitle.textContent = monFirst ? `MON: ${monFirst.short}` : '—';
+      nextMeta.textContent = monFirst ? `${formatMinutes(monFirst.startMin)} · ${monFirst.room}` : '';
+    } else {
+      nextTitle.textContent = 'Rest & Recharge';
+      nextMeta.textContent = 'No more classes today';
+    }
+
+    // Render Widget Mission List
+    wList.innerHTML = '';
+    const listDay = now.day === 'Sunday' ? 'Monday' : now.day;
+    const listItems = getResolvedDay(listDay);
+    if (now.day === 'Sunday') {
+      const note = document.createElement('div');
+      note.style.cssText = 'font-size:0.7rem;color:#94a3b8;margin-bottom:2px;';
+      note.textContent = 'Monday Preview:';
+      wList.appendChild(note);
+    }
+    listItems.forEach((item) => {
+      const isPast = now.day !== 'Sunday' && now.minutes >= item.endMin;
+      const isNow = now.day !== 'Sunday' && now.minutes >= item.startMin && now.minutes < item.endMin;
+      const hero = HERO_CHARACTERS[item.hero];
+      const row = document.createElement('div');
+      row.className = `w-row${isPast ? ' is-past' : ''}${isNow ? ' is-now' : ''}`;
+      row.style.borderLeftColor = isNow ? '#fde047' : hero.color;
+      row.innerHTML = `
+        <div class="w-row-left">
+          <strong>${item.short} ${item.isLab ? '· LAB' : ''}</strong>
+          <span>${item.room} · ${item.faculty || item.type}</span>
+        </div>
+        <div class="w-row-time">${formatMinutes(item.startMin)}</div>
+      `;
+      wList.appendChild(row);
+    });
+  }
+
+  // Render Subject & Faculty Roster
+  function renderDirectory() {
+    const subWrap = document.getElementById('subjectCards');
+    const facWrap = document.getElementById('facultyGrid');
+    subWrap.innerHTML = '';
+    facWrap.innerHTML = '';
+
+    const keys = ['INS', 'ML', 'IOT', 'MPR', 'DMBI', 'AWD', 'CVIP', 'OE'];
+    keys.forEach((key) => {
+      const s = SUBJECTS[key];
+      const hero = HERO_CHARACTERS[s.hero];
+      const isSelected = key === prefs.pe || key === 'OE';
+      const el = document.createElement('div');
+      el.className = `sub-pill${isSelected ? ' is-selected' : ''}`;
+      el.style.borderLeftColor = hero.color;
+      const displayName = key === 'OE' ? prefs.oeName : s.name;
+      el.innerHTML = `
+        <div class="sub-pill-code">
+          <span>${s.code}</span>
+          <span>${s.type === 'Prof. Elective' ? (key === prefs.pe ? '★ YOUR PE' : 'PE') : s.type}</span>
+        </div>
+        <div class="sub-pill-name">${displayName}</div>
+        <div class="sub-pill-meta">L-T-P-C: ${s.ltpc} · Hero: ${hero.name}</div>
+      `;
+      subWrap.appendChild(el);
+    });
+
+    Object.entries(FACULTY).forEach(([abbr, full]) => {
+      const row = document.createElement('div');
+      row.className = 'fac-row';
+      row.innerHTML = `<strong>${abbr}</strong> ${full}`;
+      facWrap.appendChild(row);
+    });
+  }
+
+  // View Switcher
+  function setView(view) {
+    activeView = view;
+    document.querySelectorAll('.view-btn').forEach((btn) => {
+      const active = btn.dataset.view === view;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+    document.getElementById('viewWeek').classList.toggle('active', view === 'week');
+    document.getElementById('viewDay').classList.toggle('active', view === 'day');
+    document.getElementById('viewWidget').classList.toggle('active', view === 'widget');
+
+    if (view === 'day') {
+      renderDayTabs();
+      renderDayTimeline();
+    } else if (view === 'widget') {
+      updateLiveStatus();
+    }
+  }
+
+  // Modals
+  function openDetailModal(entry, day) {
+    const hero = HERO_CHARACTERS[entry.hero];
+    document.getElementById('detailHeroImg').src = hero.img;
+    document.getElementById('detailType').textContent = `${entry.isLab ? 'LAB SESSION' : 'LECTURE'} · ${day.toUpperCase()}`;
+    document.getElementById('detailType').style.background = hero.color;
+    document.getElementById('detailTitle').textContent = entry.name;
+
+    const rows = [
+      ['Subject Code', entry.code],
+      ['Time Slot', entry.timeRange],
+      ['Room / Lab', entry.room],
+      ['Faculty', entry.facultyFull],
+      ['Batch / Group', entry.kind === 'lab' ? prefs.batch : entry.kind === 'elective' ? `PE (${prefs.pe})` : entry.extraNote || 'All Div A'],
+      ['L-T-P-C Credits', entry.ltpc || '—'],
+      ['Assigned Hero', `${hero.name} ("${hero.quote}")`]
+    ];
+    if (entry.extraNote) rows.push(['Note', entry.extraNote]);
+
+    document.getElementById('detailBody').innerHTML = rows
+      .map(([k, v]) => `<div class="detail-row"><span>${k}</span><strong>${v}</strong></div>`)
+      .join('');
+    document.getElementById('detailModal').hidden = false;
+  }
+
+  function openSettingsModal() {
+    document.querySelectorAll('#batchChoices .choice-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.batch === prefs.batch);
+    });
+    document.querySelectorAll('#peChoices .choice-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.pe === prefs.pe);
+    });
+    document.getElementById('inputOE').value = prefs.oeName;
+    document.getElementById('inputOERoom').value = prefs.oeRoom;
+    document.getElementById('toggleSFX').checked = prefs.sfx;
+    document.getElementById('settingsModal').hidden = false;
+  }
+
+  function openInstallModal() {
+    const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+    switchInstallTab(isIOS ? 'ios' : 'android');
+    document.getElementById('nativeInstallWrap').hidden = !deferredInstallPrompt;
+    document.getElementById('installModal').hidden = false;
+  }
+
+  function switchInstallTab(os) {
+    document.querySelectorAll('.inst-tab').forEach(t => t.classList.toggle('active', t.dataset.os === os));
+    document.getElementById('stepsAndroid').hidden = os !== 'android';
+    document.getElementById('stepsIOS').hidden = os !== 'ios';
+  }
+
+  function renderAll() {
+    renderHeaderPills();
+    renderHeroRail();
+    renderWeeklyGrid();
+    renderDayTabs();
+    renderDayTimeline();
+    renderDirectory();
+    updateLiveStatus();
+  }
+
+  // Event Wiring
+  function bindEvents() {
+    document.querySelectorAll('.view-btn').forEach((btn) => {
+      btn.addEventListener('click', () => setView(btn.dataset.view));
+    });
+
+    document.getElementById('btnClearHero').addEventListener('click', () => {
+      activeHeroFilter = null;
+      renderHeroRail();
+      renderWeeklyGrid();
+      renderDayTimeline();
+    });
+
+    // Settings triggers
+    ['btnSettings', 'btnOpenSettingsBatch', 'btnOpenSettingsPE', 'btnOpenSettingsOE'].forEach((id) => {
+      document.getElementById(id).addEventListener('click', openSettingsModal);
+    });
+
+    // Choice buttons inside settings modal
+    document.querySelectorAll('#batchChoices .choice-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#batchChoices .choice-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+    document.querySelectorAll('#peChoices .choice-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#peChoices .choice-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    document.getElementById('btnSaveSettings').addEventListener('click', () => {
+      const b = document.querySelector('#batchChoices .choice-btn.active');
+      const p = document.querySelector('#peChoices .choice-btn.active');
+      prefs.batch = b ? b.dataset.batch : '1D08';
+      prefs.pe = p ? p.dataset.pe : 'DMBI';
+      prefs.oeName = document.getElementById('inputOE').value.trim() || 'Supply Chain Management';
+      prefs.oeRoom = document.getElementById('inputOERoom').value.trim() || 'Batch A';
+      prefs.sfx = document.getElementById('toggleSFX').checked;
+      savePrefs();
+      document.getElementById('settingsModal').hidden = true;
+      popSFX('SAVED!', '#10b981', window.innerWidth * 0.5, window.innerHeight * 0.3);
+      renderAll();
+    });
+
+    document.getElementById('btnResetDefaults').addEventListener('click', () => {
+      prefs = { ...DEFAULT_PREFS };
+      savePrefs();
+      openSettingsModal();
+      renderAll();
+    });
+
+    // Install modal triggers
+    document.getElementById('btnInstall').addEventListener('click', openInstallModal);
+    document.getElementById('btnWidgetShare').addEventListener('click', openInstallModal);
+    document.querySelectorAll('.inst-tab').forEach((tab) => {
+      tab.addEventListener('click', () => switchInstallTab(tab.dataset.os));
+    });
+    document.getElementById('btnTriggerNativeInstall').addEventListener('click', async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      document.getElementById('nativeInstallWrap').hidden = true;
+    });
+
+    // Close modals
+    document.getElementById('btnCloseDetail').addEventListener('click', () => {
+      document.getElementById('detailModal').hidden = true;
+    });
+    document.getElementById('btnCloseSettings').addEventListener('click', () => {
+      document.getElementById('settingsModal').hidden = true;
+    });
+    document.getElementById('btnCloseInstall').addEventListener('click', () => {
+      document.getElementById('installModal').hidden = true;
+    });
+    document.querySelectorAll('.modal-backdrop').forEach((bd) => {
+      bd.addEventListener('click', (e) => {
+        if (e.target === bd) bd.hidden = true;
+      });
+    });
+
+    // Time-Travel Preview
+    const previewBar = document.getElementById('previewBar');
+    const previewBtn = document.getElementById('btnTimePreview');
+    previewBtn.addEventListener('click', () => {
+      previewBar.hidden = !previewBar.hidden;
+      previewBtn.classList.toggle('active', !previewBar.hidden);
+    });
+    document.getElementById('btnApplyPreview').addEventListener('click', () => {
+      const day = document.getElementById('previewDay').value;
+      const [h, m] = (document.getElementById('previewTime').value || '11:15').split(':').map(Number);
+      previewOverride = { day, minutes: h * 60 + m };
+      activeDay = day;
+      popSFX('TIME JUMP!', '#f59e0b', window.innerWidth * 0.5, 160);
+      renderWeeklyGrid();
+      renderDayTabs();
+      renderDayTimeline();
+      updateLiveStatus();
+    });
+    document.getElementById('btnResetPreview').addEventListener('click', () => {
+      previewOverride = null;
+      previewBar.hidden = true;
+      previewBtn.classList.remove('active');
+      activeDay = getTodayName();
+      renderWeeklyGrid();
+      renderDayTabs();
+      renderDayTimeline();
+      updateLiveStatus();
+    });
+
+    // ESC key closes modals
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-backdrop').forEach(bd => { bd.hidden = true; });
+      }
+    });
+
+    // PWA install prompt event
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      document.getElementById('nativeInstallWrap').hidden = false;
+    });
+  }
+
+  // Register Service Worker for offline GitHub Pages PWA
+  function registerSW() {
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  }
+
+  // Init
+  initEmbers();
+  initParallax();
+  bindEvents();
+
+  // Check URL query parameter (?view=widget or ?view=day) for home-screen shortcuts
+  const params = new URLSearchParams(window.location.search);
+  const startView = params.get('view');
+  renderAll();
+  if (['week', 'day', 'widget'].includes(startView)) {
+    setView(startView);
+  } else if (window.innerWidth <= 640) {
+    // On small phones, start on the crisp Today agenda view for immediate usability
+    setView('day');
+  }
+
+  registerSW();
+  setInterval(updateLiveStatus, 15000);
+})();

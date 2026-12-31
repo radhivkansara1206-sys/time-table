@@ -1,2949 +1,391 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
-
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Class Schedule</title>
-    <link rel="manifest" href="manifest.json">
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Sem 6 IT Timetable — Spider-Verse Edition | GCET</title>
+  <meta name="description" content="Animated Marvel & Spider-Man themed B.Tech IT Semester 6 (Div A) timetable for GCET, CVM University. Live class widget, DMBI & Supply Chain Management, offline PWA ready for phone home screen." />
+  <meta name="theme-color" content="#e23636" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Sem 6 TT" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
+
+  <!-- Google Fonts: Comic Display + Sci-Fi HUD + Clean Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Chakra+Petch:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
 </head>
-
 <body>
-    <!-- Main App Container -->
-    <main class="container">
-        <header class="app-header">
-            <div class="logo-container">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="logo-icon"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
-                <h1>Timetable</h1>
-                <span class="badge">Tech Edition</span>
-            </div>
-            
-            <!-- Controls Toolbar -->
-            <div class="header-controls">
-                <button id="theme-toggle-btn" class="tech-button secondary" aria-label="Toggle Theme">
-                    <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-                    <svg class="theme-icon-moon" style="display: none;" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-                </button>
-                <button id="settings-btn" class="tech-button secondary" aria-label="Open Settings">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-                    Settings
-                </button>
-                <button id="install-btn" class="tech-button secondary" hidden aria-label="Install App">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                    Install
-                </button>
-                <button id="download-btn" class="tech-button secondary" aria-label="Export Image">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-                    Export
-                </button>
-            </div>
-            
-            <!-- Dynamic break alerts badge -->
-            <div id="break-badge-container" class="break-badge-container"></div>
-        </header>
+  <!-- Layered Animated Comic Backdrop -->
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-art" id="bgArt"></div>
+    <div class="bg-vignette"></div>
+    <div class="bg-halftone"></div>
+    <div class="bg-embers" id="bgEmbers"></div>
+  </div>
 
-        <!-- Live Lecture Dashboard -->
-        <section class="live-dashboard-section" id="live-tracker-panel" aria-label="Live Tracking Panel">
-            <!-- Dynamically populated live and upcoming lectures -->
-        </section>
+  <!-- Subtle Corner Spider-Web SVG Accents -->
+  <svg class="corner-web web-tl" viewBox="0 0 180 180" aria-hidden="true">
+    <g stroke="rgba(255,255,255,0.16)" stroke-width="1.2" fill="none">
+      <line x1="0" y1="0" x2="175" y2="22" />
+      <line x1="0" y1="0" x2="155" y2="75" />
+      <line x1="0" y1="0" x2="118" y2="128" />
+      <line x1="0" y1="0" x2="68" y2="160" />
+      <line x1="0" y1="0" x2="18" y2="176" />
+      <path d="M 42 5 Q 34 22 36 18 Q 24 32 16 32 Q 10 38 4 42" />
+      <path d="M 88 11 Q 72 34 74 36 Q 52 58 55 60 Q 32 76 34 78 Q 16 86 9 88" />
+      <path d="M 134 17 Q 108 52 114 55 Q 82 86 86 92 Q 52 114 50 118 Q 24 126 14 134" />
+    </g>
+  </svg>
+  <svg class="corner-web web-tr" viewBox="0 0 180 180" aria-hidden="true">
+    <g stroke="rgba(255,255,255,0.12)" stroke-width="1.2" fill="none">
+      <line x1="180" y1="0" x2="5" y2="22" />
+      <line x1="180" y1="0" x2="25" y2="75" />
+      <line x1="180" y1="0" x2="62" y2="128" />
+      <line x1="180" y1="0" x2="112" y2="160" />
+      <line x1="180" y1="0" x2="162" y2="176" />
+      <path d="M 138 5 Q 146 22 144 18 Q 156 32 164 32 Q 170 38 176 42" />
+      <path d="M 92 11 Q 108 34 106 36 Q 128 58 125 60 Q 148 76 146 78 Q 164 86 171 88" />
+      <path d="M 46 17 Q 72 52 66 55 Q 98 86 94 92 Q 128 114 130 118 Q 156 126 166 134" />
+    </g>
+  </svg>
 
-        <!-- Global Pending Tasks Dashboard -->
-        <section class="global-tasks-section" id="global-tasks-panel" aria-label="Pending Tasks Dashboard">
-            <!-- Dynamically populated pending tasks -->
-        </section>
+  <!-- Floating Comic SFX Pop Container -->
+  <div id="sfxLayer" class="sfx-layer" aria-hidden="true"></div>
 
-        <!-- Desktop Grid Wrapper (Hidden on mobile) -->
-        <section class="table-wrapper" id="desktop-grid-section" aria-label="Timetable Grid View">
-             <!-- Dynamically generated day columns content -->
-        </section>
-
-        <!-- Mobile Agenda Wrapper (Hidden on desktop) -->
-        <section class="mobile-agenda-wrapper" id="mobile-agenda-section" aria-label="Daily Agenda View">
-            <div class="segmented-control" role="tablist" aria-label="Day Navigation">
-                <button class="segment-tab active" data-day="Monday" role="tab" aria-selected="true" id="tab-mon" aria-controls="panel-mon">Mon</button>
-                <button class="segment-tab" data-day="Tuesday" role="tab" aria-selected="false" id="tab-tue" aria-controls="panel-tue">Tue</button>
-                <button class="segment-tab" data-day="Wednesday" role="tab" aria-selected="false" id="tab-wed" aria-controls="panel-wed">Wed</button>
-                <button class="segment-tab" data-day="Thursday" role="tab" aria-selected="false" id="tab-thu" aria-controls="panel-thu">Thu</button>
-                <button class="segment-tab" data-day="Friday" role="tab" aria-selected="false" id="tab-fri" aria-controls="panel-fri">Fri</button>
-            </div>
-            
-            <div class="agenda-timeline" id="mobile-timeline" role="tabpanel" aria-labelledby="tab-mon">
-                <!-- Dynamically generated timeline list -->
-            </div>
-        </section>
-    </main>
-
-    <!-- Break Time Sleek Modal -->
-    <div id="break-overlay" class="tech-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="break-modal-title" tabindex="-1">
-        <canvas id="break-canvas" aria-hidden="true"></canvas>
-        <div class="tech-modal">
-            <div class="modal-header">
-                <div class="header-left">
-                    <div class="pulse-indicator"></div>
-                    <h2 id="break-modal-title" class="modal-title">System Break</h2>
-                </div>
-                <div id="break-current-time" class="time-value">12:00 PM</div>
-            </div>
-
-            <!-- Countdown Timer -->
-            <div class="modal-body">
-                <div class="countdown-container">
-                    <div id="break-countdown-timer" class="countdown-value">45:00</div>
-                    <div class="countdown-label">MINUTES REMAINING</div>
-                </div>
-
-                <!-- Progress Bar -->
-                <div class="tech-progress-container" aria-label="Break progress">
-                    <div class="tech-progress-track">
-                        <div id="break-progress-bar" class="tech-progress-bar"></div>
-                    </div>
-                </div>
-
-                <!-- Next Lecture Info Card -->
-                <div class="info-card">
-                    <div class="info-label">NEXT LECTURE (1:25 PM)</div>
-                    <div id="break-next-lecture-subject" class="info-primary">Loading...</div>
-                    <div id="break-next-lecture-room" class="info-secondary">...</div>
-                </div>
-
-                <!-- Motivational Quote Card -->
-                <div class="quote-card">
-                    <p id="break-quote-text" class="quote-text">"With great power comes great responsibility."</p>
-                    <p class="quote-author">— Peter Parker</p>
-                </div>
-            </div>
-            
-            <!-- Controls Buttons -->
-            <div class="modal-footer">
-                <button id="break-reload-btn" class="tech-button secondary outline" aria-label="Get another quote">Next Quote</button>
-                <button id="break-resume-btn" class="tech-button primary" aria-label="Resume schedule view">Resume Session</button>
-            </div>
+  <!-- Main App Shell -->
+  <div class="app-shell">
+    <!-- Top Command Header -->
+    <header class="top-header comic-panel" id="topHeader">
+      <div class="brand">
+        <img src="./assets/icon-192.png" alt="Spider-Verse Emblem" class="brand-icon" />
+        <div class="brand-text">
+          <div class="brand-eyebrow">GCET · CVM UNIVERSITY · B.TECH IT</div>
+          <h1 class="brand-title">SEM 6 <span class="accent-red">TIMETABLE</span></h1>
         </div>
+      </div>
+
+      <div class="header-meta-pills" id="activeConfigBadges">
+        <button class="meta-pill pill-batch" id="btnOpenSettingsBatch" title="Change Batch">
+          <span class="pill-label">BATCH</span>
+          <strong id="pillBatch">1D08</strong>
+        </button>
+        <button class="meta-pill pill-pe" id="btnOpenSettingsPE" title="Change Professional Elective">
+          <span class="pill-label">PE</span>
+          <strong id="pillPE">DMBI</strong>
+        </button>
+        <button class="meta-pill pill-oe" id="btnOpenSettingsOE" title="Change Open Elective">
+          <span class="pill-label">OE</span>
+          <strong id="pillOE">SCM</strong>
+        </button>
+      </div>
+
+      <div class="header-actions">
+        <div class="view-switcher" role="tablist" aria-label="View mode">
+          <button class="view-btn active" data-view="week" id="tabWeek" role="tab" aria-selected="true">
+            <span class="v-icon">▦</span><span class="v-text">Week</span>
+          </button>
+          <button class="view-btn" data-view="day" id="tabDay" role="tab" aria-selected="false">
+            <span class="v-icon">☰</span><span class="v-text">Today</span>
+          </button>
+          <button class="view-btn" data-view="widget" id="tabWidget" role="tab" aria-selected="false">
+            <span class="v-icon">◈</span><span class="v-text">Widget</span>
+          </button>
+        </div>
+
+        <button class="action-btn btn-settings" id="btnSettings" aria-label="Personalize electives and batch" title="Customize Batch & Electives">
+          ⚙ <span>Customize</span>
+        </button>
+        <button class="action-btn btn-install" id="btnInstall" aria-label="Add to phone home screen" title="Add to Phone Home Screen">
+          ＋ <span>Add Widget</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Live Now / Next Mission Ticker -->
+    <section class="live-banner comic-panel" id="liveBanner" aria-label="Live class status">
+      <div class="live-left">
+        <div class="live-hero-avatar" id="liveHeroAvatar">
+          <img src="./assets/char-spiderman.jpg" alt="Active Hero" id="liveHeroImg" />
+        </div>
+        <div class="live-info">
+          <div class="live-status-row">
+            <span class="status-badge" id="liveStatusBadge">
+              <span class="pulse-dot"></span>
+              <span id="liveStatusText">CHECKING TIME...</span>
+            </span>
+            <span class="live-clock" id="liveClock">--:--</span>
+          </div>
+          <h2 class="live-subject" id="liveSubject">Loading Sem 6 Mission...</h2>
+          <div class="live-submeta" id="liveSubmeta"></div>
+          <div class="progress-wrap" id="liveProgressWrap" hidden>
+            <div class="progress-bar" id="liveProgressBar"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="live-right">
+        <div class="next-box" id="nextBox">
+          <div class="next-eyebrow">NEXT UP</div>
+          <div class="next-title" id="nextTitle">—</div>
+          <div class="next-meta" id="nextMeta">—</div>
+        </div>
+        <button class="sim-toggle-btn" id="btnTimePreview" title="Preview live status at another time">
+          🕒 Preview
+        </button>
+      </div>
+    </section>
+
+    <!-- Preview Time Control Bar (hidden unless opened) -->
+    <div class="preview-bar comic-panel" id="previewBar" hidden>
+      <span class="preview-label">⚡ TIME-TRAVEL PREVIEW:</span>
+      <select id="previewDay" aria-label="Preview day">
+        <option value="Monday">Monday</option>
+        <option value="Tuesday">Tuesday</option>
+        <option value="Wednesday">Wednesday</option>
+        <option value="Thursday">Thursday</option>
+        <option value="Friday">Friday</option>
+        <option value="Saturday">Saturday</option>
+      </select>
+      <input type="time" id="previewTime" value="11:15" aria-label="Preview time" />
+      <button class="mini-btn" id="btnApplyPreview">Jump</button>
+      <button class="mini-btn mini-btn-ghost" id="btnResetPreview">Live Now</button>
     </div>
 
-    <!-- Notes Modal -->
-    <div id="notes-modal-overlay" class="tech-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="notes-modal-title" tabindex="-1" style="display: none;">
-        <div class="tech-modal">
-            <div class="modal-header">
-                <div class="header-left">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
-                    <h2 id="notes-modal-title" class="modal-title" style="margin-left: 8px;">Subject Notes</h2>
+    <!-- Main Workspace Layout: Content + Character Side Rail -->
+    <div class="workspace" id="workspace">
+      <main class="main-stage">
+        <!-- WEEKLY MATRIX VIEW -->
+        <section class="view-section active" id="viewWeek" aria-label="Weekly Timetable Grid">
+          <div class="section-toolbar">
+            <div class="toolbar-title">
+              <span class="comic-tag">DIV A · ROOM A314</span>
+              <span class="toolbar-sub">Effective 01 Jan 2027 · Even Sem 2026–27</span>
+            </div>
+            <div class="legend-strip" id="legendStrip">
+              <span class="leg-item leg-ins"><i></i>INS</span>
+              <span class="leg-item leg-ml"><i></i>ML</span>
+              <span class="leg-item leg-iot"><i></i>IOT</span>
+              <span class="leg-item leg-mpr"><i></i>MPR</span>
+              <span class="leg-item leg-pe"><i></i>PE</span>
+              <span class="leg-item leg-oe"><i></i>OE</span>
+              <span class="leg-item leg-minor"><i></i>Minor</span>
+            </div>
+          </div>
+
+          <div class="grid-scroll comic-panel">
+            <div class="tt-grid" id="ttGrid"></div>
+          </div>
+          <p class="grid-hint">Tip: Click any lecture or lab card for full faculty, room & credit details. Click a hero card to highlight their subjects!</p>
+        </section>
+
+        <!-- DAY AGENDA VIEW -->
+        <section class="view-section" id="viewDay" aria-label="Daily Agenda View">
+          <div class="day-tabs" id="dayTabs" role="tablist" aria-label="Select day"></div>
+          <div class="day-timeline" id="dayTimeline"></div>
+        </section>
+
+        <!-- COMPACT PHONE WIDGET VIEW -->
+        <section class="view-section" id="viewWidget" aria-label="Phone Home Screen Widget View">
+          <div class="widget-shell">
+            <div class="widget-card comic-panel">
+              <div class="widget-card-bg" id="widgetHeroBg"></div>
+              <div class="widget-card-content">
+                <div class="widget-top-row">
+                  <div class="widget-brand">
+                    <img src="./assets/icon-192.png" alt="" />
+                    <span>SEM 6 · <strong id="wBatch">1D08</strong></span>
+                  </div>
+                  <span class="widget-day-chip" id="wDayChip">MON</span>
                 </div>
-            </div>
-            <div class="modal-body" style="gap: 16px;">
-                <div class="tasks-section">
-                    <label class="tech-label" style="display: block; margin-bottom: 8px;">Tasks & Assignments</label>
-                    <div id="tasks-list" class="tasks-list">
-                        <!-- Dynamically injected tasks go here -->
-                    </div>
-                    <div class="add-task-container" style="display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap;">
-                        <input type="text" id="new-task-input" class="tech-input" style="flex: 2; min-width: 150px;" placeholder="Add a new task..." />
-                        <input type="date" id="new-task-deadline" class="tech-input" style="flex: 1; min-width: 120px;" />
-                        <button id="add-task-btn" class="tech-button secondary" style="flex: 1; min-width: 80px;">Add</button>
-                    </div>
+
+                <div class="widget-now-block">
+                  <div class="widget-now-label" id="wNowLabel">LIVE NOW</div>
+                  <div class="widget-now-title" id="wNowTitle">—</div>
+                  <div class="widget-now-meta" id="wNowMeta">—</div>
+                  <div class="widget-progress-track" id="wProgressTrack" hidden>
+                    <div class="widget-progress-fill" id="wProgressFill"></div>
+                  </div>
                 </div>
+
+                <div class="widget-divider"></div>
+
+                <div class="widget-up-next">
+                  <div class="w-list-heading">TODAY'S MISSION LOG</div>
+                  <div class="w-mission-list" id="wMissionList"></div>
+                </div>
+
+                <div class="widget-footer-row">
+                  <span id="wElectiveSummary">PE: DMBI · OE: SCM</span>
+                  <button class="w-mini-action" id="btnWidgetShare">Pin to Home ↗</button>
+                </div>
+              </div>
             </div>
-            <div class="modal-footer">
-                <button id="notes-close-btn" class="tech-button secondary outline">Cancel</button>
-                <button id="notes-save-btn" class="tech-button primary">Save</button>
-            </div>
+            <p class="widget-tip">Open this tab on your phone and tap <strong>Add to Home Screen</strong> to launch straight into your live Sem 6 widget!</p>
+          </div>
+        </section>
+
+        <!-- Compact Subject Directory Strip -->
+        <section class="directory-section comic-panel" id="directorySection">
+          <div class="dir-header">
+            <h3 class="dir-title">⚡ SUBJECT & FACULTY ROSTER</h3>
+            <span class="dir-meta">HOD: Dr. Nikhil Gondaliya · Principal: Dr. Kaushik Nath</span>
+          </div>
+          <div class="subject-cards" id="subjectCards"></div>
+          <details class="faculty-details">
+            <summary>View Full Faculty Abbreviations Directory</summary>
+            <div class="faculty-grid" id="facultyGrid"></div>
+          </details>
+        </section>
+      </main>
+
+      <!-- Character Side Rail (Spider-Man, Thor, Iron Man, Doctor Doom) -->
+      <aside class="hero-rail" aria-label="Marvel character filters">
+        <div class="rail-header">
+          <span class="rail-title">HERO FILTER</span>
+          <button class="rail-clear" id="btnClearHero" hidden>Reset</button>
         </div>
+        <div class="hero-cards" id="heroCards"></div>
+        <div class="rail-footer-card comic-panel">
+          <img src="./assets/hero-bg.jpg" alt="Marvel Squad Art" class="rail-banner-img" />
+          <div class="rail-footer-text">
+            <strong>SHARE WITH CLASS</strong>
+            <p>Classmates can switch their own Batch (1A08–1D08) & Elective (DMBI/AWD/CVIP) anytime!</p>
+          </div>
+        </div>
+      </aside>
     </div>
 
-    <!-- JavaScript logic -->
-    <script>
-        // Timetable Data Structure
-        const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
-        
-        const HOLIDAYS = {
-            "01-26": "Republic Day",
-            "08-15": "Independence Day",
-            "10-02": "Gandhi Jayanti",
-            "12-25": "Christmas Day"
-        };
-
-        function getHolidayName() {
-            const urlParams = new URLSearchParams(window.location.search);
-            const mockHoliday = urlParams.get('mock_holiday');
-            if (mockHoliday) return mockHoliday;
-            if (urlParams.get('mock_day') === 'Holiday') return "Mock Holiday";
-            
-            const now = new Date();
-            const m = String(now.getMonth() + 1).padStart(2, '0');
-            const d = String(now.getDate()).padStart(2, '0');
-            return HOLIDAYS[`${m}-${d}`] || null;
-        }
-
-        const TIME_SLOTS = [
-            { id: 1, start: "9:05", end: "9:55" },
-            { id: 2, start: "10:00", end: "10:50" },
-            { id: 3, start: "10:55", end: "11:45" },
-            { id: 4, start: "11:50", end: "12:40" },
-            { id: "lunch", label: "Lunch Break", isBreak: true },
-            { id: 5, start: "1:25", end: "2:15" },
-            { id: 6, start: "2:20", end: "3:10" },
-            { id: 7, start: "3:15", end: "4:05" },
-            { id: 8, start: "4:10", end: "5:00" }
-        ];
-
-        // Augmenting schedule database with stream and faculty details for Phase 11 & 12
-        // Augmenting schedule database with stream and faculty details for Phase 11 & 12
-        const SCHEDULE = {
-            "Monday": {
-                1: { subject: "Cyber Security", type: "blue", stream: "Cyber Security", faculty: "Mr. Kush Patel" },
-                2: { subject: "Programming with Python", type: "blue", faculty: "Mr. Pravin Savariya" },
-                3: { subject: "Web Development", type: "blue", faculty: "Mr. Harshal Makwana" },
-                4: { subject: "Software Engineering", type: "red", faculty: "Ms. Sushama Sainwar" },
-                5: { 
-                    isSplit: true, 
-                    rowspan: 2, 
-                    type: "yellow",
-                    labs: [
-                        { batch: "1A08", sub: "SE", room: "D303A", faculty: "Mr. Sanjay Patel" },
-                        { batch: "1B08", sub: "PP", room: "D203E", faculty: "Mr. Pravin Savariya" },
-                        { batch: "1C08", sub: "DAA", room: "D303E", faculty: "Dr. Malay Bhatt" },
-                        { batch: "1D08", sub: "WD", room: "D203A", faculty: "Mr. Harshal Makwana" }
-                    ] 
-                },
-                6: null,
-                7: { subject: "Design and Analysis of Algorithms", type: "red", faculty: "RU" },
-                8: { subject: "Open Elective", type: "white", faculty: "Staff" }
-            },
-            "Tuesday": {
-                1: { subject: "Design and Analysis of Algorithms", type: "red", faculty: "RU" },
-                2: { subject: "Software Engineering", type: "red", faculty: "Ms. Sushama Sainwar" },
-                3: {
-                    isSplit: true,
-                    rowspan: 2,
-                    type: "yellow",
-                    labs: [
-                        { batch: "1A08", sub: "PP", room: "D303B", faculty: "Mr. Pravin Savariya" },
-                        { batch: "1B08", sub: "DAA", room: "D303E", faculty: "Dr. Malay Bhatt" },
-                        { batch: "1C08", sub: "WD", room: "A125", faculty: "Mr. Kush Patel" },
-                        { batch: "1D08", sub: "SE", room: "D303A", faculty: "Ms. Sushama Sainwar" }
-                    ]
-                },
-                4: null,
-                5: {
-                    isSplit: true,
-                    rowspan: 2,
-                    type: "yellow",
-                    labs: [
-                        { batch: "1A08", sub: "DAA", room: "D303E", faculty: "Dr. Malay Bhatt" },
-                        { batch: "1B08", sub: "WD", room: "D105", faculty: "Mr. Harshal Makwana" },
-                        { batch: "1C08", sub: "SE", room: "D303A", faculty: "Mr. Sanjay Patel" },
-                        { batch: "1D08", sub: "PP", room: "D203E", faculty: "Mr. Pravin Savariya" }
-                    ]
-                },
-                6: null,
-                7: {
-                    isStreamSplit: true,
-                    lectures: [
-                        { subject: "Cyber Security", room: "A323", type: "blue", stream: "Cyber Security", faculty: "Mr. Kush Patel" },
-                        { subject: "Artificial Intelligence", room: "A218", type: "blue", stream: "AI", faculty: "Mr. Sanjay Patel" }
-                    ]
-                },
-                8: null
-            },
-            "Wednesday": {
-                1: null,
-                2: { subject: "Software Engineering", type: "red", faculty: "Ms. Sushama Sainwar" },
-                3: { subject: "Design and Analysis of Algorithms", type: "red", faculty: "RU" },
-                4: null,
-                5: {
-                    isSplit: true,
-                    rowspan: 2,
-                    type: "yellow",
-                    labs: [
-                        { batch: "1A08", sub: "CYBER", room: "D203E", faculty: "Mr. Kush Patel", stream: "Cyber Security" },
-                        { batch: "1B08", sub: "AI", room: "D203B", faculty: "Dr. Hetal Chudasama", stream: "AI" },
-                        { batch: "1A08", sub: "AI", room: "D203A", faculty: "Mr. Sanjay Patel", stream: "AI" }
-                    ]
-                },
-                6: null,
-                7: { subject: "Artificial Intelligence", type: "blue", stream: "AI", faculty: "Mr. Sanjay Patel" },
-                8: { subject: "Open Elective", type: "white", faculty: "Staff" }
-            },
-            "Thursday": {
-                1: null,
-                2: { subject: "Web Development", type: "blue", faculty: "Mr. Harshal Makwana" },
-                3: { subject: "Artificial Intelligence", type: "blue", stream: "AI", faculty: "Mr. Sanjay Patel" },
-                4: { subject: "Programming with Python", type: "blue", faculty: "Mr. Pravin Savariya" },
-                5: {
-                    isSplit: true,
-                    rowspan: 2,
-                    type: "yellow",
-                    labs: [
-                        { batch: "1B08", sub: "CYBER", room: "D203E", faculty: "Mr. Kush Patel", stream: "Cyber Security" },
-                        { batch: "1C08", sub: "AI", room: "D203A", faculty: "Mr. Sanjay Patel", stream: "AI" }
-                    ]
-                },
-                6: null,
-                7: null,
-                8: null
-            },
-            "Friday": {
-                1: { subject: "Design and Analysis of Algorithms", type: "red", faculty: "RU" },
-                2: { subject: "Programming with Python", type: "blue", faculty: "Mr. Pravin Savariya" },
-                3: { subject: "Web Development", type: "blue", faculty: "Mr. Harshal Makwana" },
-                4: { subject: "Cyber Security", type: "red", stream: "Cyber Security", faculty: "Mr. Kush Patel" },
-                5: {
-                    isSplit: true,
-                    rowspan: 2,
-                    type: "yellow",
-                    labs: [
-                        { batch: "1A08", sub: "WD", room: "A313", faculty: "Mr. Harshal Makwana" },
-                        { batch: "1B08", sub: "SE", room: "D303A", faculty: "Ms. Sushama Sainwar" },
-                        { batch: "1C08", sub: "PP", room: "D203E", faculty: "Mr. Pravin Savariya" },
-                        { batch: "1D08", sub: "DAA", room: "D303E", faculty: "Dr. Malay Bhatt" }
-                    ]
-                },
-                6: null,
-                7: { subject: "Open Elective", type: "white", faculty: "Staff" },
-                8: null
-            }
-        };
-
-        const SPIDER_QUOTES = [
-            { text: "With great power comes great responsibility.", author: "Uncle Ben" },
-            { text: "Anyone can wear the mask. You can wear the mask!", author: "Miles Morales" },
-            { text: "It's a leap of faith. That's all it is, Miles. A leap of faith.", author: "Peter B. Parker" },
-            { text: "Sometimes to do what's right, we have to be steady and give up the things we want the most.", author: "Peter Parker" },
-            { text: "No matter how many hits I take, I always find a way to come back.", author: "Peter Parker" },
-            { text: "My Spider-Sense is tingling! The next lecture is about to start.", author: "Classic Spidey" },
-            { text: "I love you guys. You are friendly neighborhood timetables.", author: "Spidey-3" },
-            { text: "We are all Spider-Man. And we are counting on you.", author: "Mary Jane" }
-        ];
-
-        // =================================================================
-        // SPIDER-SENSE AUDIO & VIBRATION SYNTHESIZER (Web Audio API)
-        // =================================================================
-        const SpiderSense = {
-            audioCtx: null,
-
-            init() {
-                if (!this.audioCtx && (window.AudioContext || window.webkitAudioContext)) {
-                    try {
-                        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-                        this.audioCtx = new AudioContextClass();
-                    } catch (e) {}
-                }
-                if (this.audioCtx && this.audioCtx.state === 'suspended') {
-                    this.audioCtx.resume();
-                }
-            },
-
-            isEnabled() {
-                return localStorage.getItem('spidey_sense_enabled') !== 'false';
-            },
-
-            setEnabled(enabled) {
-                localStorage.setItem('spidey_sense_enabled', enabled ? 'true' : 'false');
-            },
-
-            vibrate(pattern) {
-                if (!this.isEnabled()) return;
-                if ('vibrate' in navigator) {
-                    try { navigator.vibrate(pattern); } catch (e) {}
-                }
-            },
-
-            // Comic Web-Shooter "Thwip" + Achievement Chime for task checkoff
-            playThwip() {
-                if (!this.isEnabled()) return;
-                try {
-                    this.init();
-                    if (!this.audioCtx) return;
-                    const ctx = this.audioCtx;
-                    const now = ctx.currentTime;
-
-                    // Web-shooter "thwip" white noise sweep
-                    const bufferSize = Math.floor(ctx.sampleRate * 0.08);
-                    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-                    const data = buffer.getChannelData(0);
-                    for (let i = 0; i < bufferSize; i++) {
-                        data[i] = Math.random() * 2 - 1;
-                    }
-                    const noise = ctx.createBufferSource();
-                    noise.buffer = buffer;
-
-                    const bandpass = ctx.createBiquadFilter();
-                    bandpass.type = 'bandpass';
-                    bandpass.frequency.setValueAtTime(800, now);
-                    bandpass.frequency.exponentialRampToValueAtTime(3400, now + 0.07);
-
-                    const noiseGain = ctx.createGain();
-                    noiseGain.gain.setValueAtTime(0.18, now);
-                    noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
-
-                    noise.connect(bandpass);
-                    bandpass.connect(noiseGain);
-                    noiseGain.connect(ctx.destination);
-                    noise.start(now);
-
-                    // Dual comic chime (C6 + G6)
-                    [1046.50, 1567.98].forEach((freq, idx) => {
-                        const osc = ctx.createOscillator();
-                        const gain = ctx.createGain();
-                        osc.type = 'sine';
-                        osc.frequency.setValueAtTime(freq, now + 0.03 + (idx * 0.04));
-                        gain.gain.setValueAtTime(0, now);
-                        gain.gain.setValueAtTime(0.12, now + 0.03 + (idx * 0.04));
-                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35 + (idx * 0.04));
-                        osc.connect(gain);
-                        gain.connect(ctx.destination);
-                        osc.start(now + 0.03 + (idx * 0.04));
-                        osc.stop(now + 0.4);
-                    });
-
-                    this.vibrate([40, 30, 60]);
-                } catch (e) {}
-            },
-
-            // Futuristic Dimensional Chime when Break popup opens
-            playBreakChime() {
-                if (!this.isEnabled()) return;
-                try {
-                    this.init();
-                    if (!this.audioCtx) return;
-                    const ctx = this.audioCtx;
-                    const now = ctx.currentTime;
-
-                    const freqs = [523.25, 659.25, 783.99, 1046.50];
-                    freqs.forEach((freq, idx) => {
-                        const osc = ctx.createOscillator();
-                        const gain = ctx.createGain();
-                        osc.type = 'triangle';
-                        osc.frequency.setValueAtTime(freq, now + (idx * 0.06));
-                        gain.gain.setValueAtTime(0, now);
-                        gain.gain.setValueAtTime(0.1, now + (idx * 0.06));
-                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.6 + (idx * 0.08));
-                        osc.connect(gain);
-                        gain.connect(ctx.destination);
-                        osc.start(now + (idx * 0.06));
-                        osc.stop(now + 0.8);
-                    });
-
-                    this.vibrate([80, 50, 120]);
-                } catch (e) {}
-            },
-
-            // Spider-Sense Tingling Alert (5-minute warning)
-            playSpiderSenseAlert() {
-                if (!this.isEnabled()) return;
-                try {
-                    this.init();
-                    if (!this.audioCtx) return;
-                    const ctx = this.audioCtx;
-                    const now = ctx.currentTime;
-
-                    [0, 0.18].forEach(offset => {
-                        const osc = ctx.createOscillator();
-                        const gain = ctx.createGain();
-                        osc.type = 'sawtooth';
-                        osc.frequency.setValueAtTime(1200, now + offset);
-                        osc.frequency.exponentialRampToValueAtTime(800, now + offset + 0.12);
-
-                        const filter = ctx.createBiquadFilter();
-                        filter.type = 'lowpass';
-                        filter.frequency.setValueAtTime(2400, now + offset);
-
-                        gain.gain.setValueAtTime(0.12, now + offset);
-                        gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.12);
-
-                        osc.connect(filter);
-                        filter.connect(gain);
-                        gain.connect(ctx.destination);
-
-                        osc.start(now + offset);
-                        osc.stop(now + offset + 0.13);
-                    });
-
-                    this.vibrate([80, 60, 80, 60, 150]);
-                } catch (e) {}
-            }
-        };
-
-        // Unlock audio context on first user interaction
-        window.addEventListener('click', () => SpiderSense.init(), { once: true });
-        window.addEventListener('touchstart', () => SpiderSense.init(), { once: true });
-
-        // Service Worker registration
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('sw.js').then(registration => {
-                    console.log('SW registered');
-                    
-                    registration.addEventListener('updatefound', () => {
-                        const newWorker = registration.installing;
-                        newWorker.addEventListener('statechange', () => {
-                            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-                                console.log('New service worker version available.');
-                            }
-                        });
-                    });
-                }).catch(error => {
-                    console.log('SW registration failed:', error);
-                });
-
-                let refreshing = false;
-                navigator.serviceWorker.addEventListener('controllerchange', () => {
-                    if (!refreshing) {
-                        refreshing = true;
-                        window.location.reload();
-                    }
-                });
-            });
-        }
-
-        // =================================================================
-        // PWA INSTALL STATE MANAGEMENT
-        // =================================================================
-
-        let deferredPrompt = null;
-        const installBtn = document.getElementById('install-btn');
-        const INSTALLED_KEY = 'pwa_installed';
-
-        function isRunningAsInstalledApp() {
-            const standaloneMediaQuery = window.matchMedia('(display-mode: standalone)');
-            const iosStandalone = ('standalone' in navigator) && navigator.standalone === true;
-            return standaloneMediaQuery.matches || iosStandalone;
-        }
-
-        function markAsInstalled() {
-            try {
-                localStorage.setItem(INSTALLED_KEY, 'true');
-            } catch (_) {}
-        }
-
-        function hasInstalledRecord() {
-            try {
-                return localStorage.getItem(INSTALLED_KEY) === 'true';
-            } catch (_) {
-                return false;
-            }
-        }
-
-        async function updateInstallUI(state) {
-            if (!installBtn) return;
-            installBtn.classList.remove('installed');
-            installBtn.classList.remove('open-app-state');
-            installBtn.disabled = false;
-
-            if (state === 'hidden') {
-                installBtn.hidden = true;
-            } else if (state === 'installable') {
-                installBtn.hidden = false;
-                installBtn.innerHTML = `
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                    Install
-                `;
-            } else if (state === 'installing') {
-                installBtn.hidden = false;
-                installBtn.disabled = true;
-                installBtn.innerHTML = `
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="animate-spin"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none" stroke-dasharray="31.4" stroke-dashoffset="10"></circle></svg>
-                    Installing...
-                `;
-            } else if (state === 'installed') {
-                if (isRunningAsInstalledApp()) {
-                    installBtn.hidden = true;
-                } else {
-                    installBtn.hidden = false;
-                    installBtn.classList.add('open-app-state');
-                    installBtn.innerHTML = `
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                        Open App
-                    `;
-                }
-            }
-        }
-
-        function onInstallComplete() {
-            deferredPrompt = null;
-            markAsInstalled();
-            updateInstallUI('installed');
-            showInstallToast();
-        }
-
-        function showInstallToast() {
-            const existingToast = document.getElementById('install-toast');
-            if (existingToast) existingToast.remove();
-
-            const toast = document.createElement('div');
-            toast.id = 'install-toast';
-            toast.setAttribute('role', 'status');
-            toast.setAttribute('aria-live', 'polite');
-            toast.textContent = '✓ App installed successfully!';
-            document.body.appendChild(toast);
-
-            // Force a reflow so the CSS transition actually triggers
-            toast.offsetWidth;
-            
-            toast.classList.add('toast-visible');
-
-            setTimeout(() => {
-                toast.classList.remove('toast-visible');
-                setTimeout(() => toast.remove(), 400);
-            }, 3500);
-        }
-
-        async function initInstallButtonState() {
-            if (!installBtn) return;
-            await updateInstallUI('hidden');
-
-            const urlParams = new URLSearchParams(window.location.search);
-            const pwaTestParam = urlParams.get('test_pwa');
-            if (pwaTestParam) {
-                if (pwaTestParam === 'installed') {
-                    await updateInstallUI('installed');
-                    showInstallToast();
-                    return;
-                } else if (pwaTestParam === 'installing') {
-                    await updateInstallUI('installing');
-                    return;
-                } else if (pwaTestParam === 'installable') {
-                    await updateInstallUI('installable');
-                    return;
-                } else if (pwaTestParam === 'hidden') {
-                    await updateInstallUI('hidden');
-                    return;
-                }
-            }
-
-            if (isRunningAsInstalledApp()) {
-                deferredPrompt = null;
-                return;
-            }
-
-            if ('getInstalledRelatedApps' in navigator) {
-                try {
-                    const relatedApps = await navigator.getInstalledRelatedApps();
-                    if (relatedApps && relatedApps.length > 0) {
-                        await updateInstallUI('installed');
-                        deferredPrompt = null;
-                        return;
-                    }
-                } catch (err) {
-                    console.warn('Error calling getInstalledRelatedApps:', err);
-                }
-            }
-
-            if (hasInstalledRecord()) {
-                await updateInstallUI('installed');
-                deferredPrompt = null;
-                return;
-            }
-        }
-
-        initInstallButtonState();
-
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            if (isRunningAsInstalledApp()) return;
-            try {
-                localStorage.removeItem(INSTALLED_KEY);
-            } catch (_) {}
-            deferredPrompt = e;
-            updateInstallUI('installable');
-        });
-
-        if (installBtn) {
-            installBtn.addEventListener('click', async () => {
-                if (installBtn.classList.contains('open-app-state')) {
-                    window.open(window.location.origin + window.location.pathname, '_blank');
-                    return;
-                }
-                if (!deferredPrompt) return;
-                await updateInstallUI('installing');
-                try {
-                    deferredPrompt.prompt();
-                    const { outcome } = await deferredPrompt.userChoice;
-                    if (outcome === 'accepted') {
-                        onInstallComplete();
-                    } else {
-                        deferredPrompt = null;
-                        await updateInstallUI('hidden');
-                    }
-                } catch (err) {
-                    console.warn('PWA install prompt error:', err);
-                    deferredPrompt = null;
-                    await updateInstallUI('hidden');
-                }
-            });
-        }
-
-        window.addEventListener('appinstalled', () => {
-            onInstallComplete();
-        });
-
-        if (window.matchMedia) {
-            window.matchMedia('(display-mode: standalone)').addEventListener('change', (e) => {
-                if (e.matches) {
-                    deferredPrompt = null;
-                    updateInstallUI('hidden');
-                    markAsInstalled();
-                } else {
-                    initInstallButtonState();
-                }
-            });
-        }
-
-        // =================================================================
-        // TIME UTILITIES & MOCKING CONFIG
-        // =================================================================
-
-        const urlParams = new URLSearchParams(window.location.search);
-        let mockTime = urlParams.get('mock_time') || null;
-        let mockDay = urlParams.get('mock_day') || null;
-
-        function parseTimeToMinutes(timeStr) {
-            if (!timeStr) return 0;
-            let [h, m] = timeStr.split(':').map(Number);
-            if (h <= 5 || h === 12) {
-                if (h !== 12) h += 12;
-            }
-            return h * 60 + m;
-        }
-
-        function formatTime(timeStr) {
-            if (!timeStr) return "";
-            let [h, m] = timeStr.split(':').map(Number);
-            const ampm = (h >= 9 && h < 12) ? 'AM' : 'PM';
-            return `${h}:${String(m).padStart(2, '0')} ${ampm}`;
-        }
-
-        function getSystemTime() {
-            if (mockTime) return parseTimeToMinutes(mockTime);
-            const now = new Date();
-            return now.getHours() * 60 + now.getMinutes();
-        }
-
-        function getSystemDay() {
-            if (mockDay) return mockDay;
-            const dayIndex = new Date().getDay(); // 0=Sun, 1=Mon, 5=Fri, 6=Sat
-            return DAYS[dayIndex - 1] || "Monday";
-        }
-
-        function getSystemDayIndex() {
-            if (mockDay) return DAYS.indexOf(mockDay) + 1;
-            return new Date().getDay();
-        }
-
-        function getPeriodTimes(slotId, rowspan = 1) {
-            const slotObj = TIME_SLOTS.find(s => s.id === slotId);
-            if (!slotObj) return null;
-            if (slotObj.isBreak) {
-                return { start: "12:40", end: "1:25", isBreak: true, label: slotObj.label };
-            }
-            const startStr = slotObj.start;
-            let endStr = slotObj.end;
-            if (rowspan > 1) {
-                const endSlotId = Number(slotId) + rowspan - 1;
-                const endSlotObj = TIME_SLOTS.find(s => s.id === endSlotId);
-                if (endSlotObj) endStr = endSlotObj.end;
-            }
-            return { start: startStr, end: endStr, isBreak: false };
-        }
-
-        // =================================================================
-        // PERSONALIZATION & FILTERING ENGINE (Phases 3 & 4)
-        // =================================================================
-
-        function matchesLab(lab, stream, mainBatch, electiveBatch) {
-            // "All Batches" and "OE Lab Group" are visible to everyone
-            if (lab.batch === "All Batches" || lab.batch === "OE Lab Group") {
-                return true;
-            }
-            // If the lab has a stream property, it's an elective lab (validate against elective batch)
-            if (lab.stream) {
-                if (lab.stream !== stream) return false;
-                return lab.batch.toUpperCase() === electiveBatch.toUpperCase();
-            }
-            // Otherwise it's a main lab (validate against main batch)
-            return lab.batch.toUpperCase() === mainBatch.toUpperCase();
-        }
-
-        const OPEN_ELECTIVES = {
-            "Sustainability Engineering": {
-                code: "202020521",
-                faculty: "Prof. Mayuri Prajapati / Dr. Sophia Varghese",
-                room: "A222 / A221",
-                hasLab: false
-            },
-            "Energy Systems": {
-                code: "202050522",
-                faculty: "Prof. Jasmin James",
-                room: "A118",
-                hasLab: false
-            },
-            "Sensor & Automation": {
-                code: "202090521",
-                faculty: "Dr. Geetali Saha",
-                room: "F401",
-                hasLab: false
-            },
-            "Non-Conventional Energy Sources": {
-                code: "202090521",
-                faculty: "Prof. Sanjiv Rajput",
-                room: "A201/A204",
-                hasLab: false
-            },
-            "Project Management": {
-                code: "202090522",
-                faculty: "Dr. Amlan Das / Dr. Neeraj Chavda",
-                room: "A203 / B204",
-                hasLab: false
-            }
-        };
-
-        function getFilteredSchedule(stream, mainBatch, electiveBatch, openElective) {
-            const filtered = {};
-            DAYS.forEach(day => {
-                filtered[day] = {};
-                const daySchedule = SCHEDULE[day] || {};
-                
-                TIME_SLOTS.forEach(slot => {
-                    if (slot.isBreak) return;
-                    
-                    const item = daySchedule[slot.id];
-                    if (!item) {
-                        filtered[day][slot.id] = null;
-                        return;
-                    }
-
-                    // Deep copy
-                    const itemCopy = JSON.parse(JSON.stringify(item));
-
-                    // Check for Open Elective placeholder
-                    if (itemCopy.subject === "Open Elective") {
-                        const oeData = OPEN_ELECTIVES[openElective];
-                        if (oeData) {
-                            itemCopy.subject = openElective;
-                            itemCopy.faculty = oeData.faculty;
-                            // For Non-Conventional, room is A201 on Mon/Wed, and A204 on Fri
-                            if (openElective === "Non-Conventional Energy Sources") {
-                                if (day === "Friday") {
-                                    itemCopy.room = "A204";
-                                } else {
-                                    itemCopy.room = "A201";
-                                }
-                            } else {
-                                itemCopy.room = oeData.room;
-                            }
-                        }
-                    }
-
-                    if (itemCopy.isStreamSplit) {
-                        const matchingLecture = itemCopy.lectures.find(l => l.stream === stream);
-                        if (matchingLecture) {
-                            filtered[day][slot.id] = matchingLecture;
-                        } else {
-                            filtered[day][slot.id] = null;
-                        }
-                    } else if (itemCopy.isSplit) {
-                        const matchingLabs = [];
-                        
-                        for (const lab of itemCopy.labs) {
-                            if (lab.isOELab) {
-                                const oeData = OPEN_ELECTIVES[openElective];
-                                if (mainBatch === "1D08" && oeData && oeData.hasLab) {
-                                    matchingLabs.push({
-                                        batch: "1D08",
-                                        sub: openElective + " Lab",
-                                        room: oeData.labRoom,
-                                        faculty: oeData.labFaculty,
-                                        type: "yellow",
-                                        rowspan: lab.rowspan || 2
-                                    });
-                                }
-                            } else if (lab.isOELecture) {
-                                const oeData = OPEN_ELECTIVES[openElective];
-                                const is1D08 = mainBatch === "1D08";
-                                const oeHasLab = oeData && oeData.hasLab;
-                                
-                                if (lab.batch === mainBatch && (!is1D08 || !oeHasLab)) {
-                                    let oeRoom = "A218";
-                                    if (oeData) {
-                                        if (openElective === "Non-Conventional Energy Sources") {
-                                            oeRoom = (day === "Friday") ? "A204" : "A201";
-                                        } else {
-                                            oeRoom = oeData.room;
-                                        }
-                                    }
-                                    matchingLabs.push({
-                                        batch: lab.batch,
-                                        sub: openElective,
-                                        room: oeRoom,
-                                        faculty: oeData ? oeData.faculty : "Staff",
-                                        type: "white",
-                                        rowspan: 1
-                                    });
-                                }
-                            } else {
-                                if (matchesLab(lab, stream, mainBatch, electiveBatch)) {
-                                    matchingLabs.push(lab);
-                                }
-                            }
-                        }
-                        
-                        if (matchingLabs.length > 0) {
-                            const matched = matchingLabs[0];
-                            if (matched.type === "white") {
-                                filtered[day][slot.id] = {
-                                    subject: matched.sub,
-                                    room: matched.room,
-                                    faculty: matched.faculty,
-                                    type: "white",
-                                    rowspan: 1
-                                };
-                            } else {
-                                itemCopy.labs = matchingLabs;
-                                if (matched.rowspan) {
-                                    itemCopy.rowspan = matched.rowspan;
-                                }
-                                filtered[day][slot.id] = itemCopy;
-                            }
-                        } else {
-                            filtered[day][slot.id] = null;
-                        }
-                    } else {
-                        // Lecture: Filter by stream
-                        if (itemCopy.stream && itemCopy.stream !== stream && itemCopy.stream !== "Common") {
-                            filtered[day][slot.id] = null;
-                        } else {
-                            filtered[day][slot.id] = itemCopy;
-                        }
-                    }
-                });
-            });
-            return filtered;
-        }
-
-        // =================================================================
-        // TASKS MANAGEMENT
-        // =================================================================
-
-        function getAcademicTasks() {
-            try { return JSON.parse(localStorage.getItem('academic_tasks')) || {}; } catch { return {}; }
-        }
-
-        function saveAcademicTasks(subject, tasksList) {
-            const tasks = getAcademicTasks();
-            if (!tasksList || tasksList.length === 0) {
-                delete tasks[subject];
-            } else {
-                tasks[subject] = tasksList;
-            }
-            localStorage.setItem('academic_tasks', JSON.stringify(tasks));
-        }
-
-        function hasAcademicTask(subject) {
-            const tasks = getAcademicTasks();
-            return !!tasks[subject] && tasks[subject].some(t => !t.completed);
-        }
-
-        // =================================================================
-        // DYNAMIC RENDERING ENGINE (Desktop Grid Columns & Mobile Timeline)
-        // =================================================================
-
-        function renderTimetableGrid() {
-            const container = document.getElementById('desktop-grid-section');
-            if (!container) return;
-
-            const stream = localStorage.getItem('academic_stream');
-            const mainBatch = localStorage.getItem('academic_main_batch');
-            const electiveBatch = localStorage.getItem('academic_elective_batch');
-            const openElective = localStorage.getItem('academic_open_elective');
-
-            if (!stream || !mainBatch || !electiveBatch || !openElective) {
-                container.innerHTML = `
-                    <div class="empty-state-card">
-                        <p>Complete onboarding details to view your timetable.</p>
-                    </div>
-                `;
-                return;
-            }
-
-            const filteredSchedule = getFilteredSchedule(stream, mainBatch, electiveBatch, openElective);
-            let html = '<div class="timetable-columns-container">';
-
-            DAYS.forEach(day => {
-                const daySchedule = filteredSchedule[day] || {};
-                html += `
-                    <div class="day-column" data-day="${day}">
-                        <div class="day-column-header">
-                            <h3>${day}</h3>
-                        </div>
-                        <div class="day-column-content">
-                `;
-
-                let cardsRendered = 0;
-
-                TIME_SLOTS.forEach(slot => {
-                    if (slot.isBreak) {
-                        html += `
-                            <div class="column-break-card">
-                                <span class="break-label">LUNCH BREAK</span>
-                                <span class="break-time">12:40 PM - 1:25 PM</span>
-                            </div>
-                        `;
-                        return;
-                    }
-
-                    // Check if covered by rowspan
-                    let isCovered = false;
-                    for (let prevId = 1; prevId < slot.id; prevId++) {
-                        const prevItem = daySchedule[prevId];
-                        if (prevItem && prevItem.rowspan && (prevId + prevItem.rowspan > slot.id)) {
-                            isCovered = true;
-                            break;
-                        }
-                    }
-                    if (isCovered) return;
-
-                    const item = daySchedule[slot.id];
-                    if (!item || (!item.subject && !item.isSplit && !item.isCustomFridaySplit)) {
-                        // Collapse empty timetable slot spaces naturally
-                        return;
-                    }
-
-                    const times = getPeriodTimes(slot.id, item.rowspan || 1);
-                    const startFormatted = formatTime(times.start);
-                    const endFormatted = formatTime(times.end);
-
-                    let cardSubject = item.subject || "";
-                    let cardRoom = item.room || "A218";
-                    let cardFaculty = item.faculty || "Staff";
-                    let cardType = item.type || "white";
-                    let isLab = false;
-
-                    if (item.isSplit) {
-                        isLab = true;
-                        // Since we filtered by batch/stream, we take the matching lab
-                        const lab = item.labs[0];
-                        if (lab) {
-                            cardSubject = lab.sub + (lab.sub.toLowerCase().includes("lab") ? "" : " Lab");
-                            cardRoom = lab.room || "A218";
-                            cardFaculty = lab.faculty || "Staff";
-                        }
-                    }
-
-                    const noteIndicator = hasAcademicTask(cardSubject) ? '<div class="notes-indicator"></div>' : '';
-
-                    html += `
-                        <div class="class-card type-${cardType}" 
-                             data-day="${day}" 
-                             data-start="${times.start}" 
-                             data-end="${times.end}" 
-                             data-subject="${cardSubject}"
-                             tabindex="0"
-                             style="position: relative;">
-                            ${noteIndicator}
-                            <div class="card-time-badge">${startFormatted} - ${endFormatted}</div>
-                            <div class="card-title-container">
-                                <h4 class="card-subject-title">${cardSubject}</h4>
-                            </div>
-                            <div class="card-details-row">
-                                ${cardRoom ? `
-                                <span class="card-room-badge">
-                                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                                    Room ${cardRoom}
-                                </span>` : ''}
-                                <span class="card-faculty-badge">
-                                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                                    ${cardFaculty}
-                                </span>
-                            </div>
-                            ${isLab ? `<span class="card-lab-tag">Lab</span>` : ''}
-                        </div>
-                    `;
-                    cardsRendered++;
-                });
-
-                if (cardsRendered === 0) {
-                    html += `
-                        <div class="no-classes-card">
-                            <p>No classes scheduled</p>
-                        </div>
-                    `;
-                }
-
-                html += `
-                        </div>
-                    </div>
-                `;
-            });
-
-            html += '</div>';
-            container.innerHTML = html;
-        }
-
-        let currentSelectedDay = DAYS[new Date().getDay() - 1] || "Monday";
-        if (new Date().getDay() === 0 || new Date().getDay() === 6) {
-            currentSelectedDay = "Monday"; // Weekend fallback
-        }
-
-        function renderMobileTimeline() {
-            const timelineContainer = document.getElementById('mobile-timeline');
-            if (!timelineContainer) return;
-
-            const stream = localStorage.getItem('academic_stream');
-            const mainBatch = localStorage.getItem('academic_main_batch');
-            const electiveBatch = localStorage.getItem('academic_elective_batch');
-            const openElective = localStorage.getItem('academic_open_elective');
-
-            if (!stream || !mainBatch || !electiveBatch || !openElective) {
-                timelineContainer.innerHTML = `
-                    <div class="empty-state-card">
-                        <p>Complete onboarding details to view your schedule timeline.</p>
-                    </div>
-                `;
-                return;
-            }
-
-            const filteredSchedule = getFilteredSchedule(stream, mainBatch, electiveBatch, openElective);
-            const daySchedule = filteredSchedule[currentSelectedDay] || {};
-            let timelineHtml = '';
-            let cardsRendered = 0;
-
-            TIME_SLOTS.forEach(slot => {
-                if (slot.isBreak) {
-                    timelineHtml += `
-                        <div class="timeline-break-card" role="note">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="break-icon"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                            <span class="break-text">Lunch Break (12:40 PM - 1:25 PM)</span>
-                        </div>
-                    `;
-                    return;
-                }
-
-                // Check covered
-                let isCovered = false;
-                for (let prevId = 1; prevId < slot.id; prevId++) {
-                    const prevItem = daySchedule[prevId];
-                    if (prevItem && prevItem.rowspan && (prevId + prevItem.rowspan > slot.id)) {
-                        isCovered = true;
-                        break;
-                    }
-                }
-                if (isCovered) return;
-
-                const item = daySchedule[slot.id];
-                if (!item || (!item.subject && !item.isSplit && !item.isCustomFridaySplit)) {
-                    // Hide empty slot spaces completely
-                    return;
-                }
-
-                const times = getPeriodTimes(slot.id, item.rowspan || 1);
-                const startFormatted = formatTime(times.start);
-                const endFormatted = formatTime(times.end);
-
-                let cardSubject = item.subject || "";
-                let cardRoom = item.room || "A218";
-                let cardFaculty = item.faculty || "Staff";
-                let cardType = item.type || "white";
-                let isLab = false;
-
-                if (item.isSplit) {
-                    isLab = true;
-                    const lab = item.labs[0];
-                    if (lab) {
-                        cardSubject = lab.sub + (lab.sub.toLowerCase().includes("lab") ? "" : " Lab");
-                        cardRoom = lab.room || "A218";
-                        cardFaculty = lab.faculty || "Staff";
-                    }
-                }
-
-                const noteIndicator = hasAcademicTask(cardSubject) ? '<div class="notes-indicator"></div>' : '';
-
-                timelineHtml += `
-                    <div class="timeline-card type-${cardType}" 
-                         data-day="${currentSelectedDay}" 
-                         data-start="${times.start}" 
-                         data-end="${times.end}" 
-                         data-subject="${cardSubject}"
-                         tabindex="0"
-                         style="position: relative;">
-                        ${noteIndicator}
-                        <div class="card-time">${startFormatted} - ${endFormatted}</div>
-                        <div class="card-body">
-                            <div class="card-content-header">
-                                <h3>${cardSubject}</h3>
-                            </div>
-                            <div class="card-details-row" style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 12px; color: var(--text-muted); font-size: 0.8rem;">
-                                ${cardRoom ? `
-                                <span style="display: inline-flex; align-items: center; gap: 4px;">
-                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                                    Room ${cardRoom}
-                                </span>` : ''}
-                                <span style="display: inline-flex; align-items: center; gap: 4px;">
-                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                                    ${cardFaculty}
-                                </span>
-                            </div>
-                            ${isLab ? `<span class="card-lab-tag" style="margin-top: 8px;">Lab</span>` : ''}
-                        </div>
-                    </div>
-                `;
-                cardsRendered++;
-            });
-
-            if (cardsRendered === 0) {
-                timelineHtml = `
-                    <div class="timeline-card empty">
-                        <div class="card-body" style="text-align: center; padding: 20px;">
-                            <h3 style="color: var(--text-muted);">No classes scheduled</h3>
-                            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">Enjoy your free day!</p>
-                        </div>
-                    </div>
-                `;
-            }
-
-            timelineContainer.innerHTML = timelineHtml;
-            updateCardStates();
-        }
-
-        function setupDaySelector() {
-            const tabs = document.querySelectorAll('.segment-tab');
-            tabs.forEach(tab => {
-                tab.addEventListener('click', () => {
-                    tabs.forEach(t => {
-                        t.classList.remove('active');
-                        t.setAttribute('aria-selected', 'false');
-                    });
-                    tab.classList.add('active');
-                    tab.setAttribute('aria-selected', 'true');
-                    currentSelectedDay = tab.getAttribute('data-day');
-                    renderMobileTimeline();
-                });
-                
-                tab.addEventListener('keydown', (e) => {
-                    let targetTab = null;
-                    if (e.key === 'ArrowRight' || e.key === 'Right') {
-                        targetTab = tab.nextElementSibling || tabs[0];
-                    } else if (e.key === 'ArrowLeft' || e.key === 'Left') {
-                        targetTab = tab.previousElementSibling || tabs[tabs.length - 1];
-                    }
-                    if (targetTab) {
-                        targetTab.focus();
-                        targetTab.click();
-                        e.preventDefault();
-                    }
-                });
-            });
-            
-            tabs.forEach(tab => {
-                if (tab.getAttribute('data-day') === currentSelectedDay) {
-                    tab.classList.add('active');
-                    tab.setAttribute('aria-selected', 'true');
-                } else {
-                    tab.classList.remove('active');
-                    tab.setAttribute('aria-selected', 'false');
-                }
-            });
-        }
-
-        // =================================================================
-        // SMART LIVE LECTURE TRACKING & STATES ENGINE (Phases 5, 6, 7 & 10)
-        // =================================================================
-
-        function updateCardStates() {
-            const currentMins = getSystemTime();
-            const dayIndex = getSystemDayIndex();
-            const isWeekend = (dayIndex === 0 || dayIndex === 6);
-            const currentDayName = DAYS[dayIndex - 1] || "Monday";
-
-            const cards = document.querySelectorAll('.class-card, .timeline-card');
-            cards.forEach(card => {
-                const day = card.getAttribute('data-day');
-                const startStr = card.getAttribute('data-start');
-                const endStr = card.getAttribute('data-end');
-                if (!day || !startStr || !endStr) return;
-
-                const startMins = parseTimeToMinutes(startStr);
-                const endMins = parseTimeToMinutes(endStr);
-
-                card.classList.remove('live-card-highlight', 'completed-card');
-                const badge = card.querySelector('.card-live-badge');
-                if (badge) badge.remove();
-                
-                const completedBadge = card.querySelector('.card-completed-badge');
-                if (completedBadge) completedBadge.remove();
-
-                const dayIdx = DAYS.indexOf(day);
-                const currentDayIdx = DAYS.indexOf(currentDayName);
-
-                if (isWeekend) {
-                    // No live updates on weekend
-                    return;
-                }
-
-                if (day === currentDayName) {
-                    if (currentMins >= startMins && currentMins < endMins) {
-                        card.classList.add('live-card-highlight');
-                        const titleContainer = card.querySelector('.card-title-container, .card-content-header');
-                        if (titleContainer) {
-                            const liveBadge = document.createElement('span');
-                            liveBadge.className = 'card-live-badge status-badge live';
-                            liveBadge.innerHTML = '<span class="pulse"></span> Live Now';
-                            titleContainer.appendChild(liveBadge);
-                        }
-                    } else if (currentMins >= endMins) {
-                        card.classList.add('completed-card');
-                        const titleContainer = card.querySelector('.card-title-container, .card-content-header');
-                        if (titleContainer) {
-                            const compBadge = document.createElement('span');
-                            compBadge.className = 'card-completed-badge status-badge completed';
-                            compBadge.innerHTML = '✓ Completed';
-                            titleContainer.appendChild(compBadge);
-                        }
-                    }
-                } else if (dayIdx < currentDayIdx) {
-                    card.classList.add('completed-card');
-                    const titleContainer = card.querySelector('.card-title-container, .card-content-header');
-                    if (titleContainer) {
-                        const compBadge = document.createElement('span');
-                        compBadge.className = 'card-completed-badge status-badge completed';
-                        compBadge.innerHTML = '✓ Completed';
-                        titleContainer.appendChild(compBadge);
-                    }
-                }
-            });
-        }
-
-        function updateLiveLectureTracker() {
-            const liveContainer = document.getElementById('live-tracker-panel');
-            if (!liveContainer) return;
-
-            const stream = localStorage.getItem('academic_stream');
-            const mainBatch = localStorage.getItem('academic_main_batch');
-            const electiveBatch = localStorage.getItem('academic_elective_batch');
-            const openElective = localStorage.getItem('academic_open_elective');
-            if (!stream || !mainBatch || !electiveBatch || !openElective) {
-                liveContainer.innerHTML = '';
-                return;
-            }
-
-            const currentMins = getSystemTime();
-            const dayIndex = getSystemDayIndex();
-            const isWeekend = (dayIndex === 0 || dayIndex === 6);
-            const currentDay = DAYS[dayIndex - 1] || "Monday";
-            const holidayName = getHolidayName();
-
-            const filteredSchedule = getFilteredSchedule(stream, mainBatch, electiveBatch, openElective);
-            const daySchedule = filteredSchedule[currentDay] || {};
-
-            let ongoingItem = null;
-            let ongoingSlot = null;
-
-            let upcomingItem = null;
-            let upcomingSlot = null;
-            let upcomingDay = null;
-
-            // 1. Check for ongoing lecture today
-            if (!isWeekend && !holidayName) {
-                TIME_SLOTS.forEach(slot => {
-                    const times = getPeriodTimes(slot.id, 1);
-                    if (!times) return;
-                    
-                    const startMins = parseTimeToMinutes(times.start);
-                    
-                    let item = null;
-                    if (slot.isBreak) {
-                        item = { subject: "Lunch Break", isBreak: true, room: "Cafeteria", faculty: "N/A" };
-                    } else {
-                        item = daySchedule[slot.id];
-                    }
-
-                    if (item) {
-                        const actualTimes = getPeriodTimes(slot.id, item.rowspan || 1);
-                        const actualEndMins = parseTimeToMinutes(actualTimes.end);
-                        
-                        if (currentMins >= startMins && currentMins < actualEndMins) {
-                            ongoingItem = item;
-                            ongoingSlot = {
-                                ...slot,
-                                actualStartMins: startMins,
-                                actualEndMins: actualEndMins
-                            };
-                        }
-                    }
-                });
-            }
-
-            // 2. Find next lecture today
-            if (!isWeekend && !holidayName) {
-                let minDiff = Infinity;
-                TIME_SLOTS.forEach(slot => {
-                    if (slot.isBreak) return;
-                    const item = daySchedule[slot.id];
-                    if (item) {
-                        const times = getPeriodTimes(slot.id, 1);
-                        const startMins = parseTimeToMinutes(times.start);
-                        const diff = startMins - currentMins;
-                        if (diff > 0 && diff < minDiff) {
-                            minDiff = diff;
-                            upcomingItem = item;
-                            upcomingSlot = slot;
-                            upcomingDay = currentDay;
-                        }
-                    }
-                });
-            }
-
-            // If no upcoming class today, scan subsequent week days
-            if (!upcomingItem) {
-                let currentDayIdx = isWeekend ? 0 : DAYS.indexOf(currentDay);
-                for (let i = 1; i <= 7; i++) {
-                    const nextDayIdx = (currentDayIdx + i) % 7;
-                    const nextDayName = DAYS[nextDayIdx - 1];
-                    if (!nextDayName) continue; // Skip weekend days
-
-                    const nextDaySchedule = filteredSchedule[nextDayName];
-                    if (nextDaySchedule) {
-                        let firstSlot = null;
-                        let firstItem = null;
-                        TIME_SLOTS.forEach(slot => {
-                            if (slot.isBreak) return;
-                            const item = nextDaySchedule[slot.id];
-                            if (item && !firstItem) {
-                                firstItem = item;
-                                firstSlot = slot;
-                            }
-                        });
-
-                        if (firstItem) {
-                            upcomingItem = firstItem;
-                            upcomingSlot = firstSlot;
-                            upcomingDay = nextDayName;
-                            break;
-                        }
-                    }
-                }
-            }
-
-            // 3. Render Ongoing Lecture Card
-            let ongoingHtml = '';
-            
-            if (holidayName) {
-                ongoingHtml = `
-                    <div class="live-card idle-live holiday-live">
-                        <div class="live-indicator">
-                            <span class="idle-dot"></span>
-                            <span class="live-text muted">OFFICIAL HOLIDAY</span>
-                        </div>
-                        <div class="live-card-body">
-                            <h3 class="live-subject muted">Holiday: ${holidayName}</h3>
-                            <p class="live-subtitle">Enjoy your day off! No classes are scheduled today.</p>
-                        </div>
-                    </div>
-                `;
-            } else if (isWeekend) {
-                ongoingHtml = `
-                    <div class="live-card idle-live weekend-live">
-                        <div class="live-indicator">
-                            <span class="idle-dot"></span>
-                            <span class="live-text muted">WEEKEND FALLBACK</span>
-                        </div>
-                        <div class="live-card-body">
-                            <h3 class="live-subject muted">Enjoy your weekend!</h3>
-                            <p class="live-subtitle">No classes scheduled on Saturdays or Sundays.</p>
-                        </div>
-                    </div>
-                `;
-            } else if (ongoingItem) {
-                const times = getPeriodTimes(ongoingSlot.id, ongoingItem.rowspan || 1);
-                const startFormatted = formatTime(times.start);
-                const endFormatted = formatTime(times.end);
-                
-                let ongoingSubject = ongoingItem.subject || "";
-                let ongoingRoom = ongoingItem.room || "A218";
-                let ongoingFaculty = ongoingItem.faculty || "Staff";
-                let isLab = false;
-
-                if (ongoingItem.isSplit) {
-                    isLab = true;
-                    const lab = ongoingItem.labs[0];
-                    if (lab) {
-                        ongoingSubject = lab.sub + (lab.sub.toLowerCase().includes("lab") ? "" : " Lab");
-                        ongoingRoom = lab.room || "A218";
-                        ongoingFaculty = lab.faculty || "Staff";
-                    }
-                }
-
-                // Countdown calculations
-                const remainingMins = ongoingSlot.actualEndMins - currentMins;
-                const elapsedMins = currentMins - ongoingSlot.actualStartMins;
-                const totalMins = ongoingSlot.actualEndMins - ongoingSlot.actualStartMins;
-                const progressPct = Math.min(100, Math.max(0, (elapsedMins / totalMins) * 100));
-
-                ongoingHtml = `
-                    <div class="live-card active-live">
-                        <div class="live-indicator">
-                            <span class="live-dot pulse"></span>
-                            <span class="live-text">🟢 LIVE NOW</span>
-                            <span class="countdown-badge" style="background-color: rgba(255, 51, 102, 0.1); color: var(--color-primary); border-color: rgba(255, 51, 102, 0.2);">${remainingMins} min${remainingMins > 1 ? 's' : ''} left</span>
-                        </div>
-                        <div class="live-card-body">
-                            <h3 class="live-subject">${ongoingSubject}</h3>
-                            <div class="live-meta">
-                                <div class="meta-item">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                                    <span>Room ${ongoingRoom}</span>
-                                </div>
-                                <div class="meta-item">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                                    <span>${ongoingFaculty}</span>
-                                </div>
-                                <div class="meta-item">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                                    <span>${startFormatted} - ${endFormatted}</span>
-                                </div>
-                            </div>
-                            <div class="tech-progress-container" style="margin-top: 14px; margin-bottom: 0;" aria-label="Lecture progress">
-                                <div class="tech-progress-track" style="height: 6px;">
-                                    <div class="tech-progress-bar" style="width: ${progressPct}%; background: linear-gradient(90deg, var(--color-secondary), var(--color-primary)); box-shadow: 0 0 8px var(--color-primary);"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            } else {
-                // Check for a class transition break (gaps <= 10 mins)
-                let isTransitionGap = false;
-                let gapMinutesRemaining = 0;
-                let transitionNextSlot = null;
-                let transitionNextItem = null;
-
-                if (upcomingItem && upcomingDay === currentDay && !isWeekend) {
-                    const times = getPeriodTimes(upcomingSlot.id, 1);
-                    const startMins = parseTimeToMinutes(times.start);
-                    const diffMins = startMins - currentMins;
-                    if (diffMins > 0 && diffMins <= 10) {
-                        isTransitionGap = true;
-                        gapMinutesRemaining = diffMins;
-                        transitionNextSlot = upcomingSlot;
-                        transitionNextItem = upcomingItem;
-                    }
-                }
-
-                if (isTransitionGap) {
-                    let nextSubject = transitionNextItem.subject || "";
-                    let nextRoom = transitionNextItem.room || "A218";
-                    if (transitionNextItem.isSplit) {
-                        const lab = transitionNextItem.labs[0];
-                        if (lab) {
-                            nextSubject = lab.sub + (lab.sub.toLowerCase().includes("lab") ? "" : " Lab");
-                            nextRoom = lab.room || "A218";
-                        }
-                    }
-
-                    ongoingHtml = `
-                        <div class="live-card active-live transition-live">
-                            <div class="live-indicator">
-                                <span class="live-dot pulse" style="background-color: var(--color-secondary);"></span>
-                                <span class="live-text" style="color: var(--color-secondary);">🟢 CLASS TRANSITION</span>
-                                <span class="countdown-badge" style="background-color: rgba(0, 195, 255, 0.1); color: var(--color-secondary); border-color: rgba(0, 195, 255, 0.2);">${gapMinutesRemaining} min${gapMinutesRemaining > 1 ? 's' : ''} left</span>
-                            </div>
-                            <div class="live-card-body">
-                                <h3 class="live-subject">Transition Break</h3>
-                                <p class="live-subtitle">Next up: <strong>${nextSubject}</strong> starting soon</p>
-                                <div class="live-meta">
-                                    <div class="meta-item">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                                        <span>Move to Room ${nextRoom}</span>
-                                    </div>
-                                </div>
-                                <div class="tech-progress-container" style="margin-top: 14px; margin-bottom: 0;" aria-label="Transition progress">
-                                    <div class="tech-progress-track" style="height: 6px;">
-                                        <div class="tech-progress-bar" style="width: ${((10 - gapMinutesRemaining) / 10) * 100}%; background: linear-gradient(90deg, var(--color-primary), var(--color-secondary)); box-shadow: 0 0 8px var(--color-secondary);"></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    `;
-                } else {
-                    ongoingHtml = `
-                        <div class="live-card idle-live">
-                            <div class="live-indicator">
-                                <span class="idle-dot"></span>
-                                <span class="live-text muted">No ongoing lecture right now</span>
-                            </div>
-                            <div class="live-card-body">
-                                <h3 class="live-subject muted">Enjoy your break!</h3>
-                                <p class="live-subtitle">No classes are currently scheduled at this time.</p>
-                            </div>
-                        </div>
-                    `;
-                }
-            }
-
-            // 4. Render Upcoming Lecture Card
-            let upcomingHtml = '';
-            if (holidayName) {
-                upcomingHtml = `
-                    <div class="upcoming-card idle-upcoming">
-                        <div class="upcoming-indicator">
-                            <span>Next Lecture</span>
-                        </div>
-                        <div class="upcoming-card-body">
-                            <h3 class="upcoming-subject muted">No classes today</h3>
-                        </div>
-                    </div>
-                `;
-            } else if (upcomingItem) {
-                const times = getPeriodTimes(upcomingSlot.id, upcomingItem.rowspan || 1);
-                const startFormatted = formatTime(times.start);
-
-                let upcomingSubject = upcomingItem.subject || "";
-                let upcomingRoom = upcomingItem.room || "A218";
-                let upcomingFaculty = upcomingItem.faculty || "Staff";
-
-                if (upcomingItem.isSplit) {
-                    const lab = upcomingItem.labs[0];
-                    if (lab) {
-                        upcomingSubject = lab.sub + (lab.sub.toLowerCase().includes("lab") ? "" : " Lab");
-                        upcomingRoom = lab.room || "A218";
-                        upcomingFaculty = lab.faculty || "Staff";
-                    }
-                }
-
-                let countdownText = '';
-                if (upcomingDay === currentDay && !isWeekend) {
-                    const startMins = parseTimeToMinutes(times.start);
-                    const diffMins = startMins - currentMins;
-                    if (diffMins > 0) {
-                        if (diffMins < 60) {
-                            countdownText = `Starts in ${diffMins} min${diffMins > 1 ? 's' : ''}`;
-                            
-                            // Send Spider-Sense alert & notification if 5 mins left
-                            if (diffMins === 5) {
-                                const notifKey = 'notif_' + currentDay + '_' + upcomingSlot.id;
-                                if (!sessionStorage.getItem(notifKey)) {
-                                    sessionStorage.setItem(notifKey, 'true');
-                                    SpiderSense.playSpiderSenseAlert();
-                                    if ("Notification" in window && Notification.permission === "granted") {
-                                        new Notification("🕷️ Spider-Sense Tingling!", {
-                                            body: `${upcomingSubject} in Room ${upcomingRoom} starts in 5 minutes!`,
-                                            icon: "icon.svg"
-                                        });
-                                    }
-                                }
-                            }
-                        } else {
-                            const hrs = Math.floor(diffMins / 60);
-                            const mins = diffMins % 60;
-                            countdownText = `Starts in ${hrs}h ${mins}m`;
-                        }
-                    } else {
-                        countdownText = `Starts today at ${startFormatted}`;
-                    }
-                } else {
-                    countdownText = `Starts ${upcomingDay} at ${startFormatted}`;
-                }
-
-                upcomingHtml = `
-                    <div class="upcoming-card">
-                        <div class="upcoming-indicator">
-                            <span>Next Lecture</span>
-                            <span class="countdown-badge">${countdownText}</span>
-                        </div>
-                        <div class="upcoming-card-body">
-                            <h3 class="upcoming-subject">${upcomingSubject}</h3>
-                            <div class="upcoming-meta">
-                                <div class="meta-item">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                                    <span>Room ${upcomingRoom}</span>
-                                </div>
-                                <div class="meta-item">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                                    <span>${upcomingFaculty}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            } else {
-                upcomingHtml = `
-                    <div class="upcoming-card idle-upcoming">
-                        <div class="upcoming-indicator">
-                            <span>Next Lecture</span>
-                        </div>
-                        <div class="upcoming-card-body">
-                            <h3 class="upcoming-subject muted">No upcoming lectures</h3>
-                        </div>
-                    </div>
-                `;
-            }
-
-            liveContainer.innerHTML = `
-                <div class="live-dashboard">
-                    ${ongoingHtml}
-                    ${upcomingHtml}
-                </div>
-            `;
-
-            updateCardStates();
-        }
-
-        // =================================================================
-        // ONBOARDING & SETTINGS CONTROLLERS
-        // =================================================================
-
-        let selectedStream = "";
-
-        const populateElectiveDropdown = (stream, selectElement, currentValue = "") => {
-            // Clear existing options except the first placeholder
-            selectElement.innerHTML = '<option value="" disabled selected>Select Elective Labs Batch</option>';
-            
-            const options = (stream === 'AI') ? ['1A08', '1B08', '1C08'] : ['1A08', '1B08'];
-            options.forEach(opt => {
-                const optionEl = document.createElement('option');
-                optionEl.value = opt;
-                optionEl.innerText = opt;
-                if (opt === currentValue) {
-                    optionEl.selected = true;
-                }
-                selectElement.appendChild(optionEl);
-            });
-        };
-
-        function setupOnboardingHandlers() {
-            const obNextBtn = document.getElementById('ob-next-btn');
-            const obBackBtn = document.getElementById('ob-back-btn');
-            const obStep2NextBtn = document.getElementById('ob-step-2-next-btn');
-            const obOEBackBtn = document.getElementById('ob-oe-back-btn');
-            const obFinishBtn = document.getElementById('ob-finish-btn');
-            
-            const obStep1 = document.getElementById('ob-step-1');
-            const obStep2 = document.getElementById('ob-step-2');
-            const obStep3 = document.getElementById('ob-step-3');
-            
-            const obMainBatchSelect = document.getElementById('ob-main-batch-select');
-            const obMainBatchError = document.getElementById('ob-main-batch-error');
-            const obElectiveBatchSelect = document.getElementById('ob-elective-batch-select');
-            const obElectiveBatchError = document.getElementById('ob-elective-batch-error');
-            const obOESelect = document.getElementById('ob-oe-select');
-            const obOEError = document.getElementById('ob-oe-error');
-            
-            const aiCard = document.getElementById('ob-stream-ai');
-            const cyberCard = document.getElementById('ob-stream-cyber');
-            
-            const selectStream = (streamName, activeCard, inactiveCard) => {
-                selectedStream = streamName;
-                activeCard.classList.add('selected');
-                activeCard.setAttribute('aria-checked', 'true');
-                inactiveCard.classList.remove('selected');
-                inactiveCard.setAttribute('aria-checked', 'false');
-                obNextBtn.disabled = false;
-                
-                // Populate the elective dropdown based on stream selection
-                populateElectiveDropdown(selectedStream, obElectiveBatchSelect);
-            };
-            
-            aiCard.addEventListener('click', () => selectStream('AI', aiCard, cyberCard));
-            cyberCard.addEventListener('click', () => selectStream('Cyber Security', cyberCard, aiCard));
-            
-            aiCard.addEventListener('keydown', (e) => {
-                if (e.key === ' ' || e.key === 'Enter') {
-                    selectStream('AI', aiCard, cyberCard);
-                    e.preventDefault();
-                }
-            });
-            cyberCard.addEventListener('keydown', (e) => {
-                if (e.key === ' ' || e.key === 'Enter') {
-                    selectStream('Cyber Security', cyberCard, aiCard);
-                    e.preventDefault();
-                }
-            });
-            
-            obNextBtn.addEventListener('click', () => {
-                obStep1.style.display = 'none';
-                obStep2.style.display = 'block';
-                obMainBatchSelect.focus();
-            });
-            
-            obBackBtn.addEventListener('click', () => {
-                obStep2.style.display = 'none';
-                obStep1.style.display = 'block';
-            });
-            
-            obStep2NextBtn.addEventListener('click', () => {
-                const mainBatch = obMainBatchSelect.value;
-                const electiveBatch = obElectiveBatchSelect.value;
-                
-                let hasError = false;
-                
-                // Validate Main Batch
-                if (!mainBatch) {
-                    obMainBatchError.innerText = "Please select a main batch.";
-                    obMainBatchSelect.classList.add('input-error');
-                    hasError = true;
-                } else {
-                    obMainBatchError.innerText = "";
-                    obMainBatchSelect.classList.remove('input-error');
-                }
-                
-                // Validate Elective Batch
-                if (!electiveBatch) {
-                    obElectiveBatchError.innerText = "Please select an elective batch.";
-                    obElectiveBatchSelect.classList.add('input-error');
-                    hasError = true;
-                } else {
-                    obElectiveBatchError.innerText = "";
-                    obElectiveBatchSelect.classList.remove('input-error');
-                }
-                
-                if (hasError) return;
-                
-                obStep2.style.display = 'none';
-                obStep3.style.display = 'block';
-                obOESelect.focus();
-            });
-            
-            obOEBackBtn.addEventListener('click', () => {
-                obStep3.style.display = 'none';
-                obStep2.style.display = 'block';
-            });
-            
-            obFinishBtn.addEventListener('click', () => {
-                const mainBatch = obMainBatchSelect.value;
-                const electiveBatch = obElectiveBatchSelect.value;
-                const openElective = obOESelect.value;
-                
-                if (!openElective) {
-                    obOEError.innerText = "Please select your open elective subject.";
-                    obOESelect.classList.add('input-error');
-                    return;
-                } else {
-                    obOEError.innerText = "";
-                    obOESelect.classList.remove('input-error');
-                }
-                
-                localStorage.setItem('academic_stream', selectedStream);
-                localStorage.setItem('academic_main_batch', mainBatch);
-                localStorage.setItem('academic_elective_batch', electiveBatch);
-                localStorage.setItem('academic_open_elective', openElective);
-                
-                const onboardingOverlay = document.getElementById('onboarding-overlay');
-                onboardingOverlay.classList.remove('active');
-                setTimeout(() => onboardingOverlay.style.display = 'none', 300);
-                
-                renderTimetableGrid();
-                renderMobileTimeline();
-                updateLiveLectureTracker();
-            });
-            
-            obMainBatchSelect.addEventListener('change', () => {
-                obMainBatchSelect.classList.remove('input-error');
-                obMainBatchError.innerText = "";
-            });
-            
-            obElectiveBatchSelect.addEventListener('change', () => {
-                obElectiveBatchSelect.classList.remove('input-error');
-                obElectiveBatchError.innerText = "";
-            });
-            
-            obOESelect.addEventListener('change', () => {
-                obOESelect.classList.remove('input-error');
-                obOEError.innerText = "";
-            });
-        }
- 
-        function setupSettingsHandlers() {
-            const settingsBtn = document.getElementById('settings-btn');
-            const settingsOverlay = document.getElementById('settings-overlay');
-            const settingsCancelBtn = document.getElementById('settings-cancel-btn');
-            const settingsSaveBtn = document.getElementById('settings-save-btn');
-            
-            const settingsMainBatchSelect = document.getElementById('settings-main-batch-select');
-            const settingsMainBatchError = document.getElementById('settings-main-batch-error');
-            const settingsElectiveBatchSelect = document.getElementById('settings-elective-batch-select');
-            const settingsElectiveBatchError = document.getElementById('settings-elective-batch-error');
-            const settingsOESelect = document.getElementById('settings-oe-select');
-            const settingsOEError = document.getElementById('settings-oe-error');
-            const settingsSpideySenseToggle = document.getElementById('settings-spidey-sense-toggle');
-            const spideySenseTestBtn = document.getElementById('spidey-sense-test-btn');
-            
-            const setStreamAi = document.getElementById('set-stream-ai');
-            const setStreamCyber = document.getElementById('set-stream-cyber');
-            
-            if (spideySenseTestBtn) {
-                spideySenseTestBtn.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    SpiderSense.playSpiderSenseAlert();
-                });
-            }
-
-            const handleStreamChange = () => {
-                const currentStream = setStreamAi.checked ? 'AI' : 'Cyber Security';
-                const currentElectiveVal = settingsElectiveBatchSelect.value;
-                populateElectiveDropdown(currentStream, settingsElectiveBatchSelect, currentElectiveVal);
-            };
-            
-            setStreamAi.addEventListener('change', handleStreamChange);
-            setStreamCyber.addEventListener('change', handleStreamChange);
-            
-            settingsBtn.addEventListener('click', () => {
-                const stream = localStorage.getItem('academic_stream') || 'AI';
-                const mainBatch = localStorage.getItem('academic_main_batch') || '';
-                const electiveBatch = localStorage.getItem('academic_elective_batch') || '';
-                const openElective = localStorage.getItem('academic_open_elective') || '';
-                
-                if (stream === 'AI') {
-                    setStreamAi.checked = true;
-                } else {
-                    setStreamCyber.checked = true;
-                }
-                
-                settingsMainBatchSelect.value = mainBatch;
-                settingsMainBatchError.innerText = "";
-                settingsMainBatchSelect.classList.remove('input-error');
-                
-                populateElectiveDropdown(stream, settingsElectiveBatchSelect, electiveBatch);
-                settingsElectiveBatchError.innerText = "";
-                settingsElectiveBatchSelect.classList.remove('input-error');
-                
-                settingsOESelect.value = openElective;
-                settingsOEError.innerText = "";
-                settingsOESelect.classList.remove('input-error');
-                
-                if (settingsSpideySenseToggle) {
-                    settingsSpideySenseToggle.checked = SpiderSense.isEnabled();
-                }
-
-                settingsOverlay.style.display = 'flex';
-                settingsOverlay.offsetWidth;
-                settingsOverlay.classList.add('active');
-                settingsMainBatchSelect.focus();
-                trapFocus(settingsOverlay);
-            });
-            
-            const closeSettings = () => {
-                settingsOverlay.classList.remove('active');
-                setTimeout(() => {
-                    settingsOverlay.style.display = 'none';
-                }, 300);
-            };
-            
-            settingsCancelBtn.addEventListener('click', closeSettings);
-            
-            settingsSaveBtn.addEventListener('click', () => {
-                const stream = setStreamAi.checked ? 'AI' : 'Cyber Security';
-                const mainBatch = settingsMainBatchSelect.value;
-                const electiveBatch = settingsElectiveBatchSelect.value;
-                const openElective = settingsOESelect.value;
-                
-                let hasError = false;
-                
-                // Validate Main Batch
-                if (!mainBatch) {
-                    settingsMainBatchError.innerText = "Please select a main batch.";
-                    settingsMainBatchSelect.classList.add('input-error');
-                    hasError = true;
-                } else {
-                    settingsMainBatchError.innerText = "";
-                    settingsMainBatchSelect.classList.remove('input-error');
-                }
-                
-                // Validate Elective Batch
-                if (!electiveBatch) {
-                    settingsElectiveBatchError.innerText = "Please select an elective batch.";
-                    settingsElectiveBatchSelect.classList.add('input-error');
-                    hasError = true;
-                } else {
-                    settingsElectiveBatchError.innerText = "";
-                    settingsElectiveBatchSelect.classList.remove('input-error');
-                }
-                
-                // Validate Open Elective
-                if (!openElective) {
-                    settingsOEError.innerText = "Please select your open elective subject.";
-                    settingsOESelect.classList.add('input-error');
-                    hasError = true;
-                } else {
-                    settingsOEError.innerText = "";
-                    settingsOESelect.classList.remove('input-error');
-                }
-                
-                if (hasError) return;
-                
-                localStorage.setItem('academic_stream', stream);
-                localStorage.setItem('academic_main_batch', mainBatch);
-                localStorage.setItem('academic_elective_batch', electiveBatch);
-                localStorage.setItem('academic_open_elective', openElective);
-                
-                if (settingsSpideySenseToggle) {
-                    SpiderSense.setEnabled(settingsSpideySenseToggle.checked);
-                }
-
-                closeSettings();
-                
-                renderTimetableGrid();
-                renderMobileTimeline();
-                updateLiveLectureTracker();
-            });
-            
-            settingsMainBatchSelect.addEventListener('change', () => {
-                settingsMainBatchSelect.classList.remove('input-error');
-                settingsMainBatchError.innerText = "";
-            });
-            
-            settingsElectiveBatchSelect.addEventListener('change', () => {
-                settingsElectiveBatchSelect.classList.remove('input-error');
-                settingsElectiveBatchError.innerText = "";
-            });
-            
-            settingsOESelect.addEventListener('change', () => {
-                settingsOESelect.classList.remove('input-error');
-                settingsOEError.innerText = "";
-            });
-            
-            window.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' && settingsOverlay.classList.contains('active')) {
-                    closeSettings();
-                }
-            });
-        }
-
-        function setupThemeToggle() {
-            const themeToggleBtn = document.getElementById('theme-toggle-btn');
-            const sunIcon = themeToggleBtn.querySelector('.theme-icon-sun');
-            const moonIcon = themeToggleBtn.querySelector('.theme-icon-moon');
-            
-            const currentTheme = localStorage.getItem('theme') || 'dark';
-            document.documentElement.setAttribute('data-theme', currentTheme);
-            
-            const updateThemeIcons = (theme) => {
-                if (theme === 'dark') {
-                    sunIcon.style.display = 'inline-block';
-                    moonIcon.style.display = 'none';
-                } else {
-                    sunIcon.style.display = 'none';
-                    moonIcon.style.display = 'inline-block';
-                }
-            };
-            
-            updateThemeIcons(currentTheme);
-            
-            themeToggleBtn.addEventListener('click', () => {
-                const current = document.documentElement.getAttribute('data-theme');
-                const target = current === 'dark' ? 'light' : 'dark';
-                
-                document.documentElement.setAttribute('data-theme', target);
-                localStorage.setItem('theme', target);
-                updateThemeIcons(target);
-            });
-        }
-
-        function initAcademicProfile() {
-            const onboardingOverlay = document.getElementById('onboarding-overlay');
-            const stream = localStorage.getItem('academic_stream');
-            const mainBatch = localStorage.getItem('academic_main_batch');
-            const electiveBatch = localStorage.getItem('academic_elective_batch');
-            const openElective = localStorage.getItem('academic_open_elective');
-            
-            if (!stream || !mainBatch || !electiveBatch || !openElective) {
-                // Fallback / migration for old users who have 'academic_batch'
-                const oldBatch = localStorage.getItem('academic_batch');
-                if (oldBatch) {
-                    localStorage.setItem('academic_main_batch', oldBatch);
-                    localStorage.setItem('academic_elective_batch', oldBatch);
-                    localStorage.removeItem('academic_batch');
-                }
-                
-                // If they completed batches but miss elective, give fallback so we don't block
-                if (localStorage.getItem('academic_stream') && localStorage.getItem('academic_main_batch')) {
-                    const fallbackBatch = localStorage.getItem('academic_main_batch');
-                    if (!localStorage.getItem('academic_elective_batch')) {
-                        localStorage.setItem('academic_elective_batch', fallbackBatch);
-                    }
-                    if (!localStorage.getItem('academic_open_elective')) {
-                        localStorage.setItem('academic_open_elective', 'Sustainability Engineering');
-                    }
-                    initAcademicProfile();
-                    return;
-                }
-                
-                onboardingOverlay.classList.add('active');
-                setupOnboardingHandlers();
-            } else {
-                onboardingOverlay.classList.remove('active');
-                onboardingOverlay.style.display = 'none';
-            }
-            
-            setupSettingsHandlers();
-            setupThemeToggle();
-        }
-
-        // =================================================================
-        // EXPORT HANDLER
-        // =================================================================
-
-        const downloadBtn = document.getElementById('download-btn');
-        if (downloadBtn) {
-            downloadBtn.addEventListener('click', () => {
-                const isMobile = window.innerWidth < 768;
-                let targetEl = document.querySelector('.table-wrapper');
-                
-                if (isMobile) {
-                    targetEl.style.display = 'block';
-                    targetEl.style.position = 'absolute';
-                    targetEl.style.left = '-9999px';
-                }
-                
-                const originalOverflow = targetEl.style.overflowX;
-                targetEl.style.overflowX = 'visible';
-
-                html2canvas(targetEl, {
-                    scale: 2.5,
-                    backgroundColor: getComputedStyle(document.documentElement).getPropertyValue('--bg-card').trim() || '#0A0A0A',
-                    windowWidth: 1200,
-                    width: 1200
-                }).then(canvas => {
-                    targetEl.style.overflowX = originalOverflow;
-                    if (isMobile) {
-                        targetEl.style.display = '';
-                        targetEl.style.position = '';
-                        targetEl.style.left = '';
-                    }
-
-                    const link = document.createElement('a');
-                    link.download = 'timetable-export.png';
-                    link.href = canvas.toDataURL('image/png');
-                    link.click();
-                });
-            });
-        }
-
-        // =================================================================
-        // BREAK TIME TECH MODAL SYSTEM
-        // =================================================================
-
-        const breakOverlay = document.getElementById('break-overlay');
-        const breakCanvas = document.getElementById('break-canvas');
-        const breakCtx = breakCanvas ? breakCanvas.getContext('2d') : null;
-        const breakReloadBtn = document.getElementById('break-reload-btn');
-        const breakResumeBtn = document.getElementById('break-resume-btn');
-
-        let particles = [];
-        let animationFrameId = null;
-        let isAnimationRunning = false;
-        let breakIntervalId = null;
-        let breakStartTime = null;
-        let breakEndTime = null;
-
-        const techColors = ['#FF3366', '#00C3FF', '#8A2BE2', '#00E5FF', '#FFFFFF'];
-
-        class TechParticle {
-            constructor(x, y, color) {
-                this.x = x;
-                this.y = y;
-                this.color = color;
-                this.radius = Math.random() * 3 + 1;
-                const angle = Math.random() * Math.PI * 2;
-                const speed = Math.random() * 4 + 1;
-                this.vx = Math.cos(angle) * speed;
-                this.vy = Math.sin(angle) * speed;
-                this.friction = 0.94;
-                this.alpha = 1;
-                this.decay = Math.random() * 0.02 + 0.015;
-            }
-
-            update() {
-                this.vx *= this.friction;
-                this.vy *= this.friction;
-                this.x += this.vx;
-                this.y += this.vy;
-                this.alpha -= this.decay;
-            }
-
-            draw(ctx) {
-                ctx.save();
-                ctx.globalAlpha = this.alpha;
-                ctx.fillStyle = this.color;
-                ctx.shadowBlur = 10;
-                ctx.shadowColor = this.color;
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.restore();
-            }
-        }
-
-        function resizeCanvas() {
-            if (breakCanvas) {
-                breakCanvas.width = window.innerWidth;
-                breakCanvas.height = window.innerHeight;
-            }
-        }
-
-        function createTechBurst(x, y) {
-            if (!breakCtx) return;
-            const count = Math.floor(Math.random() * 20) + 20;
-            for (let i = 0; i < count; i++) {
-                const color = techColors[Math.floor(Math.random() * techColors.length)];
-                particles.push(new TechParticle(x, y, color));
-            }
-            if (!animationFrameId) {
-                animationFrameId = requestAnimationFrame(updateParticles);
-            }
-        }
-
-        function updateParticles() {
-            if (!breakCtx) return;
-            breakCtx.clearRect(0, 0, breakCanvas.width, breakCanvas.height);
-            
-            for (let i = particles.length - 1; i >= 0; i--) {
-                const p = particles[i];
-                p.update();
-                if (p.alpha <= 0) {
-                    particles.splice(i, 1);
-                } else {
-                    p.draw(breakCtx);
-                }
-            }
-
-            if (particles.length > 0) {
-                animationFrameId = requestAnimationFrame(updateParticles);
-            } else {
-                animationFrameId = null;
-            }
-        }
-
-        function startAnimation() {
-            if (!isAnimationRunning) {
-                isAnimationRunning = true;
-                resizeCanvas();
-                particles = [];
-                triggerAutoBurst();
-            }
-        }
-
-        function stopAnimation() {
-            isAnimationRunning = false;
-            if (animationFrameId) {
-                cancelAnimationFrame(animationFrameId);
-                animationFrameId = null;
-            }
-            if (breakCtx) breakCtx.clearRect(0, 0, breakCanvas.width, breakCanvas.height);
-            particles = [];
-        }
-
-        function triggerAutoBurst() {
-            if (!isAnimationRunning) return;
-            const w = window.innerWidth;
-            const h = window.innerHeight;
-            setTimeout(() => {
-                if (isAnimationRunning) {
-                    createTechBurst(w / 2, h / 3);
-                }
-            }, 300);
-        }
-
-        function setRandomQuote() {
-            const quoteTextEl = document.getElementById('break-quote-text');
-            const quoteAuthorEl = document.querySelector('.quote-author');
-            if (!quoteTextEl || !quoteAuthorEl) return;
-            
-            const rand = SPIDER_QUOTES[Math.floor(Math.random() * SPIDER_QUOTES.length)];
-            quoteTextEl.innerText = `"${rand.text}"`;
-            quoteAuthorEl.innerText = `— ${rand.author}`;
-        }
-
-        function updateNextLectureInfo() {
-            const subjectEl = document.getElementById('break-next-lecture-subject');
-            const roomEl = document.getElementById('break-next-lecture-room');
-            if (!subjectEl || !roomEl) return;
-
-            const stream = localStorage.getItem('academic_stream');
-            const mainBatch = localStorage.getItem('academic_main_batch');
-            const electiveBatch = localStorage.getItem('academic_elective_batch');
-            const openElective = localStorage.getItem('academic_open_elective');
-            if (!stream || !mainBatch || !electiveBatch || !openElective) {
-                subjectEl.innerText = "Please complete onboarding";
-                roomEl.innerText = "";
-                return;
-            }
-
-            const currentDay = getSystemDay();
-            const filteredSchedule = getFilteredSchedule(stream, mainBatch, electiveBatch, openElective);
-            const daySchedule = filteredSchedule[currentDay] || {};
-
-            // Check slot 5 first (starts at 1:25 PM, right after lunch break ends)
-            const nextSlot = daySchedule[5];
-            
-            if (nextSlot) {
-                let cardSubject = nextSlot.subject || "";
-                let cardRoom = nextSlot.room || "A218";
-                
-                if (nextSlot.isSplit) {
-                    const lab = nextSlot.labs[0];
-                    if (lab) {
-                        cardSubject = lab.sub + (lab.sub.toLowerCase().includes("lab") ? "" : " Lab");
-                        cardRoom = lab.room || "A218";
-                    }
-                }
-                
-                subjectEl.innerText = cardSubject || "Free Period";
-                roomEl.innerText = `Room ${cardRoom}`;
-            } else {
-                let foundItem = null;
-                for (let id = 6; id <= 8; id++) {
-                    if (daySchedule[id]) {
-                        foundItem = daySchedule[id];
-                        break;
-                    }
-                }
-                
-                if (foundItem) {
-                    let cardSubject = foundItem.subject || "";
-                    let cardRoom = foundItem.room || "A218";
-                    if (foundItem.isSplit) {
-                        const lab = foundItem.labs[0];
-                        if (lab) {
-                            cardSubject = lab.sub + (lab.sub.toLowerCase().includes("lab") ? "" : " Lab");
-                            cardRoom = lab.room || "A218";
-                        }
-                    }
-                    subjectEl.innerText = cardSubject;
-                    roomEl.innerText = `Room ${cardRoom}`;
-                } else {
-                    subjectEl.innerText = "Free Period";
-                    roomEl.innerText = "Enjoy your break";
-                }
-            }
-        }
-
-        function trapFocus(modalEl) {
-            const focusableElements = modalEl.querySelectorAll('button, [tabindex="0"], a, input[type="text"], input[type="radio"]');
-            if (focusableElements.length === 0) return;
-            const firstFocusable = focusableElements[0];
-            const lastFocusable = focusableElements[focusableElements.length - 1];
-
-            modalEl.addEventListener('keydown', (e) => {
-                if (e.key === 'Tab') {
-                    if (e.shiftKey) {
-                        if (document.activeElement === firstFocusable) {
-                            lastFocusable.focus();
-                            e.preventDefault();
-                        }
-                    } else {
-                        if (document.activeElement === lastFocusable) {
-                            firstFocusable.focus();
-                            e.preventDefault();
-                        }
-                    }
-                }
-            });
-        }
-
-        function startBreakOverlayTicker() {
-            setRandomQuote();
-            updateNextLectureInfo();
-
-            const now = new Date();
-            if (isBreakActive()) {
-                breakStartTime = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12, 40, 0);
-                breakEndTime = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 13, 25, 0);
-            } else {
-                const endMins = now.getTime() + 45 * 60 * 1000;
-                sessionStorage.setItem('testBreakEnd', endMins);
-                breakEndTime = new Date(endMins);
-                breakStartTime = new Date(breakEndTime.getTime() - 45 * 60 * 1000);
-            }
-
-            function tick() {
-                const tickNow = new Date();
-                
-                const clockEl = document.getElementById('break-current-time');
-                if (clockEl) {
-                    clockEl.innerText = tickNow.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-                }
-
-                const remainingMs = breakEndTime.getTime() - tickNow.getTime();
-                const timerEl = document.getElementById('break-countdown-timer');
-                const progressBarEl = document.getElementById('break-progress-bar');
-
-                if (remainingMs <= 0) {
-                    if (timerEl) timerEl.innerText = "00:00";
-                    if (progressBarEl) progressBarEl.style.width = "100%";
-                    stopBreakOverlayTicker();
-                    closeBreakPopup();
-                    return;
-                }
-
-                const totalDurationMs = breakEndTime.getTime() - breakStartTime.getTime();
-                const elapsedMs = tickNow.getTime() - breakStartTime.getTime();
-                const progressPct = Math.min(100, Math.max(0, (elapsedMs / totalDurationMs) * 100));
-
-                if (progressBarEl) {
-                    progressBarEl.style.width = `${progressPct}%`;
-                }
-
-                const remainingSecs = Math.floor(remainingMs / 1000);
-                const mins = Math.floor(remainingSecs / 60);
-                const secs = remainingSecs % 60;
-                const formattedTime = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-
-                if (timerEl) {
-                    timerEl.innerText = formattedTime;
-                }
-            }
-
-            tick();
-            clearInterval(breakIntervalId);
-            breakIntervalId = setInterval(tick, 1000);
-        }
-
-        function stopBreakOverlayTicker() {
-            if (breakIntervalId) {
-                clearInterval(breakIntervalId);
-                breakIntervalId = null;
-            }
-        }
-
-        function showBreakPopup() {
-            SpiderSense.playBreakChime();
-            if (breakOverlay) {
-                breakOverlay.style.display = 'flex';
-                breakOverlay.offsetWidth;
-                breakOverlay.classList.add('active');
-                
-                const firstBtn = document.getElementById('break-reload-btn');
-                if (firstBtn) firstBtn.focus();
-                trapFocus(breakOverlay);
-            }
-            startAnimation();
-            startBreakOverlayTicker();
-        }
-
-        function isBreakActive() {
-            const now = new Date();
-            const day = now.getDay();
-            if (day < 1 || day > 5) return false;
-
-            const currentMins = now.getHours() * 60 + now.getMinutes();
-            const startMins = 12 * 60 + 40; 
-            const endMins = 13 * 60 + 25;   
-            return currentMins >= startMins && currentMins < endMins;
-        }
-
-        const isTestMode = urlParams.has('test') && urlParams.get('test') === 'break';
-
-        function checkAndOpenBreak() {
-            updateBreakAlertBadge();
-            const hasShownThisSession = sessionStorage.getItem('breakPopupShown') === 'true';
-            
-            if (isTestMode) {
-                showBreakPopup();
-            } else if (isBreakActive() && !hasShownThisSession) {
-                showBreakPopup();
-                sessionStorage.setItem('breakPopupShown', 'true');
-            }
-        }
-
-        function updateBreakAlertBadge() {
-            const container = document.getElementById('break-badge-container');
-            if (!container) return;
-
-            if (isBreakActive() || isTestMode) {
-                if (!document.getElementById('trigger-break-btn')) {
-                    const btn = document.createElement('button');
-                    btn.id = 'trigger-break-btn';
-                    btn.className = 'break-alert-indicator';
-                    btn.innerHTML = '<span class="pulse"></span> System Break Active';
-                    btn.addEventListener('click', () => {
-                        showBreakPopup();
-                    });
-                    container.appendChild(btn);
-                }
-            } else {
-                container.innerHTML = '';
-            }
-        }
-
-        function closeBreakPopup() {
-            if (breakOverlay) {
-                breakOverlay.classList.remove('active');
-                setTimeout(() => {
-                    breakOverlay.style.display = 'none';
-                    stopAnimation();
-                    stopBreakOverlayTicker();
-                }, 300);
-            }
-        }
-
-        window.addEventListener('resize', resizeCanvas);
-        
-        if (breakCanvas) {
-            breakCanvas.addEventListener('click', (e) => {
-                createTechBurst(e.clientX, e.clientY);
-            });
-            breakCanvas.addEventListener('touchstart', (e) => {
-                if (e.touches && e.touches.length > 0) {
-                    createTechBurst(e.touches[0].clientX, e.touches[0].clientY);
-                }
-            });
-        }
-
-        if (breakReloadBtn) {
-            breakReloadBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                setRandomQuote();
-                const rect = breakReloadBtn.getBoundingClientRect();
-                createTechBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
-            });
-        }
-
-        if (breakResumeBtn) {
-            breakResumeBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                closeBreakPopup();
-            });
-        }
-
-        window.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && breakOverlay && breakOverlay.classList.contains('active')) {
-                closeBreakPopup();
-            }
-        });
-
-        function renderGlobalTasksDashboard() {
-            const panel = document.getElementById('global-tasks-panel');
-            if (!panel) return;
-            
-            const allTasks = getAcademicTasks();
-            let pendingTasks = [];
-            
-            // Gather all pending tasks
-            for (const subject in allTasks) {
-                allTasks[subject].forEach(task => {
-                    if (!task.completed) {
-                        pendingTasks.push({ ...task, subject });
-                    }
-                });
-            }
-            
-            if (pendingTasks.length === 0) {
-                panel.innerHTML = '';
-                return;
-            }
-            
-            // Sort by deadline if available
-            pendingTasks.sort((a, b) => {
-                if (!a.deadline) return 1;
-                if (!b.deadline) return -1;
-                return new Date(a.deadline) - new Date(b.deadline);
-            });
-            
-            let html = `
-                <div class="global-tasks-container">
-                    <h3 class="dashboard-section-title">Pending Assignments</h3>
-                    <div class="global-tasks-grid">
-            `;
-            
-            pendingTasks.forEach(task => {
-                const deadlineText = task.deadline ? new Date(task.deadline).toLocaleDateString(undefined, {month: 'short', day: 'numeric'}) : 'No deadline';
-                html += `
-                    <div class="global-task-card" data-subject="${task.subject}" data-id="${task.id}">
-                        <div class="global-task-header">
-                            <span class="global-task-subject">${task.subject}</span>
-                            <span class="global-task-deadline ${task.deadline ? 'has-deadline' : ''}">${deadlineText}</span>
-                        </div>
-                        <div class="global-task-body">
-                            <label class="global-task-label">
-                                <input type="checkbox" class="task-checkbox global-checkbox" data-subject="${task.subject}" data-id="${task.id}" />
-                                <span class="task-text">${task.text}</span>
-                            </label>
-                        </div>
-                    </div>
-                `;
-            });
-            
-            html += `
-                    </div>
-                </div>
-            `;
-            
-            panel.innerHTML = html;
-            
-            // Add event listeners for global checkboxes
-            const checkboxes = panel.querySelectorAll('.global-checkbox');
-            checkboxes.forEach(cb => {
-                cb.addEventListener('change', (e) => {
-                    if (e.target.checked) {
-                        SpiderSense.playThwip();
-                    }
-                    const subject = e.target.getAttribute('data-subject');
-                    const id = e.target.getAttribute('data-id');
-                    
-                    const tasks = getAcademicTasks();
-                    if (tasks[subject]) {
-                        const taskIndex = tasks[subject].findIndex(t => t.id === id);
-                        if (taskIndex !== -1) {
-                            tasks[subject][taskIndex].completed = true;
-                            saveAcademicTasks(subject, tasks[subject]);
-                            renderTimetableGrid();
-                            renderMobileTimeline();
-                            renderGlobalTasksDashboard();
-                        }
-                    }
-                });
-            });
-        }
-
-        function setupNotesModal() {
-            const modal = document.getElementById('notes-modal-overlay');
-            const closeBtn = document.getElementById('notes-close-btn');
-            const saveBtn = document.getElementById('notes-save-btn');
-            const title = document.getElementById('notes-modal-title');
-            
-            const tasksList = document.getElementById('tasks-list');
-            const newTaskInput = document.getElementById('new-task-input');
-            const newTaskDeadline = document.getElementById('new-task-deadline');
-            const addTaskBtn = document.getElementById('add-task-btn');
-            
-            let currentSubject = null;
-            let currentTasks = [];
-
-            function renderTasks() {
-                if (!tasksList) return;
-                tasksList.innerHTML = '';
-                if (currentTasks.length === 0) {
-                    tasksList.innerHTML = '<div style="color: var(--text-muted); font-size: 0.85rem; padding: 10px;">No tasks yet. Add one below!</div>';
-                    return;
-                }
-                
-                currentTasks.forEach(task => {
-                    const taskItem = document.createElement('div');
-                    taskItem.className = `task-item ${task.completed ? 'completed' : ''}`;
-                    
-                    const checkbox = document.createElement('input');
-                    checkbox.type = 'checkbox';
-                    checkbox.className = 'task-checkbox';
-                    checkbox.checked = task.completed;
-                    checkbox.addEventListener('change', () => {
-                        task.completed = checkbox.checked;
-                        if (checkbox.checked) {
-                            SpiderSense.playThwip();
-                        }
-                        renderTasks();
-                    });
-                    
-                    const textContainer = document.createElement('div');
-                    textContainer.className = 'task-text-container';
-                    textContainer.style.flex = '1';
-                    
-                    const text = document.createElement('div');
-                    text.className = 'task-text';
-                    text.innerText = task.text;
-                    textContainer.appendChild(text);
-                    
-                    if (task.deadline) {
-                        const deadline = document.createElement('div');
-                        deadline.className = 'task-deadline-subtext';
-                        deadline.style.fontSize = '0.7rem';
-                        deadline.style.color = 'var(--text-muted)';
-                        deadline.style.marginTop = '2px';
-                        deadline.innerText = 'Due: ' + new Date(task.deadline).toLocaleDateString();
-                        textContainer.appendChild(deadline);
-                    }
-                    
-                    const deleteBtn = document.createElement('button');
-                    deleteBtn.className = 'delete-task-btn';
-                    deleteBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>';
-                    deleteBtn.addEventListener('click', () => {
-                        currentTasks = currentTasks.filter(t => t.id !== task.id);
-                        renderTasks();
-                    });
-                    
-                    taskItem.appendChild(checkbox);
-                    taskItem.appendChild(textContainer);
-                    taskItem.appendChild(deleteBtn);
-                    tasksList.appendChild(taskItem);
-                });
-            }
-
-            function handleAddTask() {
-                const text = newTaskInput.value.trim();
-                const deadline = newTaskDeadline.value;
-                if (text) {
-                    currentTasks.push({ id: Date.now().toString(), text, completed: false, deadline });
-                    newTaskInput.value = '';
-                    newTaskDeadline.value = '';
-                    renderTasks();
-                }
-            }
-
-            if (addTaskBtn) addTaskBtn.addEventListener('click', handleAddTask);
-            if (newTaskInput) {
-                newTaskInput.addEventListener('keydown', (e) => {
-                    if (e.key === 'Enter') {
-                        e.preventDefault();
-                        handleAddTask();
-                    }
-                });
-            }
-
-            function openNotesModal(subject) {
-                currentSubject = subject;
-                title.innerText = `Tasks: ${subject}`;
-                
-                const allTasks = getAcademicTasks();
-                currentTasks = allTasks[subject] || [];
-                renderTasks();
-                
-                modal.style.display = 'flex';
-                // Trigger reflow
-                modal.offsetWidth;
-                modal.classList.add('active');
-                
-                newTaskInput.focus();
-                trapFocus(modal);
-            }
-
-            function closeNotesModal() {
-                modal.classList.remove('active');
-                setTimeout(() => {
-                    modal.style.display = 'none';
-                    currentSubject = null;
-                }, 300);
-            }
-
-            if (closeBtn) closeBtn.addEventListener('click', closeNotesModal);
-            if (saveBtn) saveBtn.addEventListener('click', () => {
-                if (currentSubject) {
-                    saveAcademicTasks(currentSubject, currentTasks);
-                    closeNotesModal();
-                    // Re-render to update indicators and dashboard
-                    renderTimetableGrid();
-                    renderMobileTimeline();
-                    renderGlobalTasksDashboard();
-                }
-            });
-
-            window.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' && modal && modal.style.display === 'flex') {
-                    closeNotesModal();
-                }
-            });
-
-            if (modal) {
-                modal.addEventListener('click', (e) => {
-                    if (e.target === modal) closeNotesModal();
-                });
-            }
-
-            // Event delegation for clicking cards
-            document.addEventListener('click', (e) => {
-                const card = e.target.closest('.class-card') || e.target.closest('.timeline-card');
-                if (card) {
-                    const subject = card.getAttribute('data-subject');
-                    if (subject) {
-                        openNotesModal(subject);
-                    }
-                }
-            });
-        }
-
-        // =================================================================
-        // DOM INITIALIZATION
-        // =================================================================
-
-        document.addEventListener('DOMContentLoaded', () => {
-            initAcademicProfile();
-            renderTimetableGrid();
-            renderMobileTimeline();
-            setupNotesModal();
-            setupDaySelector();
-            updateLiveLectureTracker();
-            checkAndOpenBreak();
-            renderGlobalTasksDashboard();
-            
-            if ("Notification" in window && Notification.permission === "default") {
-                Notification.requestPermission();
-            }
-            
-            // Loop once per 10 seconds for precise countdowns and transition updates
-            setInterval(updateLiveLectureTracker, 10000);
-            setInterval(checkAndOpenBreak, 10000);
-        });
-    </script>
-    
-    <!-- Onboarding Fullscreen Overlay -->
-    <div id="onboarding-overlay" class="onboarding-overlay" role="dialog" aria-modal="true" aria-labelledby="onboarding-title">
-        <div class="onboarding-card">
-            <div class="onboarding-header">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="logo-icon"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
-                <h2 id="onboarding-title">Personalize Your Schedule</h2>
-                <p>Set up your profile to filter classes, labs, and track live lectures.</p>
-            </div>
-            
-            <!-- Step 1: Select Stream -->
-            <div class="onboarding-step active" id="ob-step-1">
-                <h3>Select Your Stream</h3>
-                <div class="stream-selection-grid">
-                    <div class="stream-card" id="ob-stream-ai" tabindex="0" role="radio" aria-checked="false">
-                        <div class="stream-card-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
-                        </div>
-                        <div class="stream-card-info">
-                            <h4>Artificial Intelligence (AI)</h4>
-                            <p>Focus on Machine Learning, Python, and data-driven intelligence.</p>
-                        </div>
-                    </div>
-                    <div class="stream-card" id="ob-stream-cyber" tabindex="0" role="radio" aria-checked="false">
-                        <div class="stream-card-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-                        </div>
-                        <div class="stream-card-info">
-                            <h4>Cyber Security</h4>
-                            <p>Focus on network defense, ethical hacking, and cyber threat hunting.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="onboarding-footer">
-                    <button id="ob-next-btn" class="tech-button primary" disabled>Next Step</button>
-                </div>
-            </div>
-            
-            <!-- Step 2: Select Batches -->
-            <div class="onboarding-step" id="ob-step-2" style="display: none;">
-                <h3>Select Your Batches</h3>
-                <div class="batch-input-container">
-                    <label for="ob-main-batch-select" class="tech-label">Main Labs Batch (SE, DAA, Python)</label>
-                    <select id="ob-main-batch-select" class="tech-input" style="margin-bottom: 4px; width: 100%; display: block; appearance: none; -webkit-appearance: none; background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%2523A1A1AA%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E'); background-repeat: no-repeat; background-position: right 16px top 50%; background-size: 10px auto;">
-                        <option value="" disabled selected>Select Main Labs Batch</option>
-                        <option value="1A08">1A08</option>
-                        <option value="1B08">1B08</option>
-                        <option value="1C08">1C08</option>
-                        <option value="1D08">1D08</option>
-                    </select>
-                    <span class="error-msg" id="ob-main-batch-error" style="margin-bottom: 12px; display: block;"></span>
-                    
-                    <label for="ob-elective-batch-select" class="tech-label">Elective Labs Batch (AI / Cyber)</label>
-                    <select id="ob-elective-batch-select" class="tech-input" style="margin-bottom: 4px; width: 100%; display: block; appearance: none; -webkit-appearance: none; background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%2523A1A1AA%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E'); background-repeat: no-repeat; background-position: right 16px top 50%; background-size: 10px auto;">
-                        <option value="" disabled selected>Select Elective Labs Batch</option>
-                    </select>
-                    <span class="error-msg" id="ob-elective-batch-error"></span>
-                </div>
-                <div class="onboarding-footer">
-                    <button id="ob-back-btn" class="tech-button secondary outline">Back</button>
-                    <button id="ob-step-2-next-btn" class="tech-button primary">Next Step</button>
-                </div>
-            </div>
-            
-            <!-- Step 3: Select Open Elective -->
-            <div class="onboarding-step" id="ob-step-3" style="display: none;">
-                <h3>Select Your Open Elective</h3>
-                <div class="batch-input-container">
-                    <label for="ob-oe-select" class="tech-label">Open Elective Subject</label>
-                    <select id="ob-oe-select" class="tech-input" style="margin-bottom: 4px; width: 100%; display: block; appearance: none; -webkit-appearance: none; background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%2523A1A1AA%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E'); background-repeat: no-repeat; background-position: right 16px top 50%; background-size: 10px auto;">
-                        <option value="" disabled selected>Select Open Elective Subject</option>
-                        <option value="Sustainability Engineering">Sustainability Engineering</option>
-                        <option value="Energy Systems">Energy Systems</option>
-                        <option value="Sensor & Automation">Sensor & Automation</option>
-                        <option value="Non-Conventional Energy Sources">Non-Conventional Energy Sources</option>
-                        <option value="Project Management">Project Management</option>
-                    </select>
-                    <span class="error-msg" id="ob-oe-error"></span>
-                </div>
-                <div class="onboarding-footer">
-                    <button id="ob-oe-back-btn" class="tech-button secondary outline">Back</button>
-                    <button id="ob-finish-btn" class="tech-button primary">Finish Setup</button>
-                </div>
-            </div>
+    <footer class="app-footer">
+      <span>GCET · B.Tech IT Sem 6 (Div A) · Prepared by Mr. Rahul Patel / Ms. Komal Rohit</span>
+      <span>Spider-Verse Fan Theme · Offline PWA Ready for GitHub Pages</span>
+    </footer>
+  </div>
+
+  <!-- Class Detail Modal -->
+  <div class="modal-backdrop" id="detailModal" hidden role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-card comic-panel">
+      <button class="modal-close" id="btnCloseDetail" aria-label="Close detail modal">✕</button>
+      <div class="detail-banner" id="detailBanner">
+        <img id="detailHeroImg" src="./assets/char-spiderman.jpg" alt="" />
+        <div class="detail-banner-overlay">
+          <span class="detail-type-badge" id="detailType">LECTURE</span>
+          <h3 id="detailTitle">Subject Name</h3>
         </div>
+      </div>
+      <div class="detail-body" id="detailBody"></div>
     </div>
+  </div>
 
-    <!-- Settings Sleek Modal -->
-    <div id="settings-overlay" class="tech-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="settings-title" style="display: none;">
-        <div class="tech-modal">
-            <div class="modal-header">
-                <div class="header-left">
-                    <div class="pulse-indicator"></div>
-                    <h2 id="settings-title" class="modal-title">Academic Details</h2>
-                </div>
-            </div>
-            <div class="modal-body">
-                <div class="settings-group">
-                    <label class="settings-label">Stream</label>
-                    <div class="settings-stream-grid">
-                        <label class="settings-radio-card" id="set-stream-ai-card">
-                            <input type="radio" name="settings-stream" id="set-stream-ai" value="AI">
-                            <div class="radio-card-content">
-                                <span>Artificial Intelligence</span>
-                            </div>
-                        </label>
-                        <label class="settings-radio-card" id="set-stream-cyber-card">
-                            <input type="radio" name="settings-stream" id="set-stream-cyber" value="Cyber Security">
-                            <div class="radio-card-content">
-                                <span>Cyber Security</span>
-                            </div>
-                        </label>
-                    </div>
-                </div>
-                <div class="settings-group" style="margin-top: 20px;">
-                    <label for="settings-main-batch-select" class="settings-label">Main Labs Batch</label>
-                    <select id="settings-main-batch-select" class="settings-text-input" style="margin-bottom: 4px; width: 100%; display: block; appearance: none; -webkit-appearance: none; background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%2523A1A1AA%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E'); background-repeat: no-repeat; background-position: right 16px top 50%; background-size: 10px auto;">
-                        <option value="" disabled selected>Select Main Labs Batch</option>
-                        <option value="1A08">1A08</option>
-                        <option value="1B08">1B08</option>
-                        <option value="1C08">1C08</option>
-                        <option value="1D08">1D08</option>
-                    </select>
-                    <span class="error-msg" id="settings-main-batch-error" style="margin-bottom: 12px; display: block;"></span>
-                    
-                    <label for="settings-elective-batch-select" class="settings-label">Elective Labs Batch</label>
-                    <select id="settings-elective-batch-select" class="settings-text-input" style="margin-bottom: 4px; width: 100%; display: block; appearance: none; -webkit-appearance: none; background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%2523A1A1AA%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E'); background-repeat: no-repeat; background-position: right 16px top 50%; background-size: 10px auto;">
-                        <option value="" disabled selected>Select Elective Labs Batch</option>
-                    </select>
-                    <span class="error-msg" id="settings-elective-batch-error" style="margin-bottom: 12px; display: block;"></span>
-
-                    <label for="settings-oe-select" class="settings-label">Open Elective Subject</label>
-                    <select id="settings-oe-select" class="settings-text-input" style="margin-bottom: 4px; width: 100%; display: block; appearance: none; -webkit-appearance: none; background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%2523A1A1AA%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E'); background-repeat: no-repeat; background-position: right 16px top 50%; background-size: 10px auto;">
-                        <option value="" disabled selected>Select Open Elective Subject</option>
-                        <option value="Sustainability Engineering">Sustainability Engineering</option>
-                        <option value="Energy Systems">Energy Systems</option>
-                        <option value="Sensor & Automation">Sensor & Automation</option>
-                        <option value="Non-Conventional Energy Sources">Non-Conventional Energy Sources</option>
-                        <option value="Project Management">Project Management</option>
-                    </select>
-                    <span class="error-msg" id="settings-oe-error" style="margin-bottom: 12px; display: block;"></span>
-                </div>
-                <div class="settings-group" style="margin-top: 16px;">
-                    <label class="settings-label">Spider-Sense Feedback</label>
-                    <div class="spidey-sense-toggle-card">
-                        <label class="switch-container">
-                            <input type="checkbox" id="settings-spidey-sense-toggle" checked>
-                            <span class="tech-switch-slider"></span>
-                        </label>
-                        <div class="spidey-sense-info">
-                            <div class="spidey-sense-title">Audio & Vibration</div>
-                            <div class="spidey-sense-desc">Comic-style SFX on tasks & 5-min lecture alerts</div>
-                        </div>
-                        <button type="button" id="spidey-sense-test-btn" class="tech-button secondary outline" style="padding: 6px 12px; font-size: 0.75rem; min-height: 32px;" aria-label="Test Spider-Sense Alert">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
-                            Test
-                        </button>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button id="settings-cancel-btn" class="tech-button secondary outline">Cancel</button>
-                <button id="settings-save-btn" class="tech-button primary">Save Changes</button>
-            </div>
+  <!-- Customize Settings Modal (for Classmates!) -->
+  <div class="modal-backdrop" id="settingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-card comic-panel">
+      <button class="modal-close" id="btnCloseSettings" aria-label="Close settings">✕</button>
+      <div class="modal-header-simple">
+        <span class="comic-tag">PERSONALIZE</span>
+        <h3 id="settingsTitle">Your Sem 6 Loadout</h3>
+        <p>Saved automatically on your phone so classmates can customize their own batch & electives.</p>
+      </div>
+      <div class="settings-form">
+        <div class="form-group">
+          <label for="selectBatch">Lab Batch (Div A)</label>
+          <div class="choice-row" id="batchChoices">
+            <button type="button" class="choice-btn" data-batch="1A08">1A08</button>
+            <button type="button" class="choice-btn" data-batch="1B08">1B08</button>
+            <button type="button" class="choice-btn" data-batch="1C08">1C08</button>
+            <button type="button" class="choice-btn" data-batch="1D08">1D08</button>
+          </div>
         </div>
-    </div>
 
-    <!-- Load local offline-capable html2canvas library -->
-    <script src="html2canvas.min.js"></script>
+        <div class="form-group">
+          <label>Professional Elective (PE)</label>
+          <div class="choice-row choice-col" id="peChoices">
+            <button type="button" class="choice-btn" data-pe="DMBI">
+              <strong>DMBI</strong> · Data Mining & Business Intelligence (SB, A315)
+            </button>
+            <button type="button" class="choice-btn" data-pe="AWD">
+              <strong>AWD</strong> · Advanced Web Development (VP, A119)
+            </button>
+            <button type="button" class="choice-btn" data-pe="CVIP">
+              <strong>CVIP</strong> · Computer Vision & Image Processing (KR, A314)
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="inputOE">Open Elective (OE) Name</label>
+          <input type="text" id="inputOE" class="comic-input" placeholder="Supply Chain Management" maxlength="48" />
+        </div>
+
+        <div class="form-group">
+          <label for="inputOERoom">OE Room / Location (optional)</label>
+          <input type="text" id="inputOERoom" class="comic-input" placeholder="e.g. A314 or Check Notice" maxlength="24" />
+        </div>
+
+        <div class="form-group toggle-row">
+          <div>
+            <strong>Show Comic SFX Pops</strong>
+            <div class="tiny-note">THWIP!, KRAAK!, ZOOM!, DOOM! visual bursts on tap</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggleSFX" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="action-btn btn-reset" id="btnResetDefaults">Reset Defaults</button>
+          <button type="button" class="action-btn btn-save" id="btnSaveSettings">Save Loadout ⚡</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add to Home Screen / Widget Install Modal -->
+  <div class="modal-backdrop" id="installModal" hidden role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <div class="modal-card comic-panel">
+      <button class="modal-close" id="btnCloseInstall" aria-label="Close install guide">✕</button>
+      <div class="install-hero">
+        <img src="./assets/icon-192.png" alt="Sem 6 App Icon" class="install-icon" />
+        <div>
+          <span class="comic-tag">PHONE WIDGET</span>
+          <h3 id="installTitle">Add to Home Screen</h3>
+          <p>Works offline, opens fullscreen with a live Spider-Verse icon!</p>
+        </div>
+      </div>
+
+      <div id="nativeInstallWrap" hidden>
+        <button class="action-btn btn-install-now" id="btnTriggerNativeInstall">
+          ⚡ Install Sem 6 App Now
+        </button>
+      </div>
+
+      <div class="install-tabs">
+        <button class="inst-tab active" data-os="android">Android (Chrome)</button>
+        <button class="inst-tab" data-os="ios">iPhone (Safari)</button>
+      </div>
+
+      <div class="install-steps" id="stepsAndroid">
+        <div class="step-row"><span class="step-num">1</span><span>Tap the <strong>⋮ Menu</strong> icon in the top-right of Chrome.</span></div>
+        <div class="step-row"><span class="step-num">2</span><span>Tap <strong>Add to Home screen</strong> or <strong>Install app</strong>.</span></div>
+        <div class="step-row"><span class="step-num">3</span><span>Confirm <strong>Add</strong> — long-press the icon anytime for quick <strong>Widget</strong> / <strong>Today</strong> shortcuts!</span></div>
+      </div>
+
+      <div class="install-steps" id="stepsIOS" hidden>
+        <div class="step-row"><span class="step-num">1</span><span>Open this link in <strong>Safari</strong>, then tap the <strong>Share (□↑)</strong> button.</span></div>
+        <div class="step-row"><span class="step-num">2</span><span>Scroll down and tap <strong>Add to Home Screen</strong>.</span></div>
+        <div class="step-row"><span class="step-num">3</span><span>Tip: Open the <strong>Widget</strong> tab first, then add it to open directly into the live widget view!</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
 </body>
-
 </html>

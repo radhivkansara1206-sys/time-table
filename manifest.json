@@ -1,28 +1,49 @@
 {
-  "name": "Class Schedule",
-  "short_name": "Schedule",
-  "description": "Your beautiful weekly class schedule",
+  "name": "Sem 6 IT Timetable — Spider-Verse Edition",
+  "short_name": "Sem 6 TT",
+  "description": "Animated Marvel & Spider-Man themed B.Tech IT Semester 6 (Div A) timetable for GCET, CVM University. Live widget, offline ready, personalized electives & batches.",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#0b0c10",
+  "orientation": "portrait-primary",
+  "background_color": "#070b14",
   "theme_color": "#e23636",
+  "categories": ["education", "productivity", "utilities"],
   "icons": [
     {
-      "src": "icon.svg",
-      "sizes": "192x192 512x512",
-      "type": "image/svg+xml",
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ],
-  "widgets": [
+  "shortcuts": [
     {
-      "name": "Today's Schedule",
-      "short_name": "Schedule",
-      "description": "Shows your upcoming classes",
-      "tag": "class-schedule-widget",
-      "ms_ac_template": "widget-template.json",
-      "data": "widget-data.json",
-      "type": "application/json"
+      "name": "Live Widget Mode",
+      "short_name": "Widget",
+      "description": "Open compact phone widget view showing live & next class",
+      "url": "./index.html?view=widget",
+      "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Today's Agenda",
+      "short_name": "Today",
+      "description": "Jump straight to today's classes",
+      "url": "./index.html?view=day",
+      "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Full Weekly Grid",
+      "short_name": "Weekly",
+      "description": "View the complete Monday-Saturday timetable matrix",
+      "url": "./index.html?view=week",
+      "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192" }]
     }
   ]
 }
