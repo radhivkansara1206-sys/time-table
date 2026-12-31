@@ -2103,3 +2103,37 @@ html, body {
   }
 }
 
+/* Minimal Daily Doomsday Quote Ribbon */
+.daily-quote-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: rgba(10, 15, 28, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-left: 3px solid var(--dq-color, #e23636);
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.2s ease;
+}
+.daily-quote-bar:hover {
+  background: rgba(15, 23, 42, 0.88);
+}
+.dq-text {
+  font-size: 0.78rem;
+  font-style: italic;
+  color: var(--text-dim);
+  line-height: 1.35;
+}
+.dq-speaker {
+  font-family: var(--font-hud);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--dq-color, #ff8080);
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+}
+
+

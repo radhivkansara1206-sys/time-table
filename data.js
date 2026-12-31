@@ -44,7 +44,7 @@ const HERO_CHARACTERS = {
     accent: '#2563eb',
     img: './assets/char-spiderman.jpg',
     subjects: ['DMBI', 'AWD', 'CVIP'],
-    quote: 'With great electives comes great responsibility.'
+    quote: "You can't save everyone? That's exactly what I'm gonna do!"
   },
   thor: {
     id: 'thor',
@@ -55,7 +55,7 @@ const HERO_CHARACTERS = {
     accent: '#0284c7',
     img: './assets/char-thor.jpg',
     subjects: ['ML', 'IOT'],
-    quote: 'Summon the gradients and charge the IoT nodes.'
+    quote: "I'm not even surprised Loki is alive. I'm surprised he has a job!"
   },
   ironman: {
     id: 'ironman',
@@ -66,7 +66,7 @@ const HERO_CHARACTERS = {
     accent: '#dc2626',
     img: './assets/char-ironman.jpg',
     subjects: ['MPR', 'INS'],
-    quote: 'Jarvis, compile the mini project before Friday.'
+    quote: 'He does what needs to be done.'
   },
   doom: {
     id: 'doom',
@@ -77,9 +77,27 @@ const HERO_CHARACTERS = {
     accent: '#047857',
     img: './assets/char-doom.jpg',
     subjects: ['OE', 'OE_LAB', 'MINOR'],
-    quote: 'All global logistics answer to Doom.'
+    quote: 'Hell answers to me! For I am DOOM!'
   }
 };
+
+// Daily rotating quotes from Avengers: Doomsday (2026) — one fresh quote every day
+const DOOMSDAY_QUOTES = [
+  { text: "That's exactly what I'm gonna do!", speaker: 'Spider-Man', hero: 'spiderman' },
+  { text: "Hell answers to me! For I am DOOM!", speaker: 'Doctor Doom', hero: 'doom' },
+  { text: "I'm not even surprised Loki is alive. I'm surprised he has a job!", speaker: 'Thor', hero: 'thor' },
+  { text: "Death comes for us all. The question isn't 'Are you prepared to die?' — it's 'Who will you be when you close your eyes?'", speaker: 'Magneto', hero: 'doom' },
+  { text: "I'm not your bub.", speaker: 'Spider-Man', hero: 'spiderman' },
+  { text: "I am the Flood, but I am also the Ark.", speaker: 'Doctor Doom', hero: 'doom' },
+  { text: "So just accept that 'impossible' is merely our day-to-day.", speaker: 'Loki', hero: 'thor' },
+  { text: "To me, my X-Men!", speaker: 'Cyclops', hero: 'ironman' },
+  { text: "I swear, you will beg for Hel long before I grant it!", speaker: 'Thor', hero: 'thor' },
+  { text: "You call yourself heroes? You shall all kneel before Doom.", speaker: 'Doctor Doom', hero: 'doom' },
+  { text: "The sun shines on your friend in Valhalla, he was worthy to the end.", speaker: 'Doctor Doom', hero: 'doom' },
+  { text: "Young? I'm pushin' fifty!", speaker: 'Spider-Man', hero: 'spiderman' },
+  { text: "I'm not a man! I'm a mutant. And I will be your end.", speaker: 'Magneto', hero: 'ironman' },
+  { text: "You knew one Stark. But Doom has buried… thousands.", speaker: 'Doctor Doom', hero: 'doom' }
+];
 
 const SUBJECTS = {
   INS: {

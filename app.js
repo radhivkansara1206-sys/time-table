@@ -24,6 +24,7 @@
   let activeHeroFilter = null;
   let previewOverride = null; // { day: 'Monday', minutes: 675 }
   let deferredInstallPrompt = null;
+  let dailyQuoteOffset = 0;
 
   function loadPrefs() {
     try {
@@ -756,6 +757,21 @@
       renderWeeklyGrid();
       renderDayTimeline();
     });
+
+    const quoteBar = document.getElementById('dailyQuoteBar');
+    if (quoteBar) {
+      const nextQuote = () => {
+        dailyQuoteOffset += 1;
+        renderDailyQuote();
+      };
+      quoteBar.addEventListener('click', nextQuote);
+      quoteBar.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          nextQuote();
+        }
+      });
+    }
 
     // Settings triggers
     ['btnSettings', 'btnOpenSettingsBatch', 'btnOpenSettingsPE', 'btnOpenSettingsOE'].forEach((id) => {
