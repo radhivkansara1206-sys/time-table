@@ -86,6 +86,7 @@
           </button>
         </div>
 
+        <button class="action-btn btn-icon-only btn-settings" id="btnNotif" aria-label="Class notifications and reminders" title="Notifications & Reminders">🔔</button>
         <button class="action-btn btn-icon-only btn-settings" id="btnSettings" aria-label="Customize subjects and batch" title="Customize Subjects">⚙</button>
         <button class="action-btn btn-install" id="btnInstall" aria-label="Add to phone home screen" title="Add to Home Screen">＋ <span>Pin</span></button>
       </div>
@@ -378,6 +379,58 @@
       </div>
     </div>
   </div>
+
+  <!-- Notifications & Phone Calendar Reminders Modal -->
+  <div class="modal-backdrop" id="notifModal" hidden role="dialog" aria-modal="true" aria-labelledby="notifTitle">
+    <div class="modal-card comic-panel">
+      <button class="modal-close" id="btnCloseNotif" aria-label="Close notifications modal">✕</button>
+      <div class="modal-header-simple">
+        <span class="comic-tag">REMINDERS</span>
+        <h3 id="notifTitle">Class Notifications</h3>
+        <p>Get alerted before every lecture &amp; lab with your room number and faculty.</p>
+      </div>
+      <div class="settings-form">
+        <div class="form-group toggle-row">
+          <div>
+            <strong>Enable Browser Alerts</strong>
+            <div class="tiny-note" id="notifPermStatus">Alerts work while app/tab is open or active</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggleNotif" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label>Remind Me Before Class</label>
+          <div class="choice-row choice-3" id="notifLeadChoices">
+            <button type="button" class="choice-btn" data-lead="5">5 min</button>
+            <button type="button" class="choice-btn" data-lead="10">10 min</button>
+            <button type="button" class="choice-btn" data-lead="15">15 min</button>
+          </div>
+        </div>
+
+        <button type="button" class="action-btn btn-test-notif" id="btnTestNotif">
+          🔔 Send Test Notification
+        </button>
+
+        <div class="notif-divider"></div>
+
+        <div class="form-group">
+          <label>Guaranteed Phone Reminders</label>
+          <div class="tiny-note" style="margin-bottom:8px;">
+            Works even when the app is closed! Downloads a weekly calendar file for <strong>only your selected subjects &amp; batches</strong> with reminders built in.
+          </div>
+          <button type="button" class="action-btn btn-calendar-export" id="btnExportICS">
+            📅 Add to Phone Calendar (.ics)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle In-App Toast Notification -->
+  <div id="notifToast" class="notif-toast" hidden role="status" aria-live="polite"></div>
 
   <script src="./data.js"></script>
   <script src="./app.js"></script>

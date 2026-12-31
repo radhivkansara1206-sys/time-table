@@ -14,6 +14,8 @@
     oeRoom: 'Batch A',
     hasOELab: false,
     hasIOT: true,
+    notifEnabled: false,
+    notifLead: 10,
     sfx: true,
     setupDone: false
   };
@@ -906,12 +908,232 @@
       }
     });
 
+    // Notification Modal triggers
+    const btnNotif = document.getElementById('btnNotif');
+    if (btnNotif) {
+      btnNotif.addEventListener('click', openNotifModal);
+    }
+    const btnCloseNotif = document.getElementById('btnCloseNotif');
+    if (btnCloseNotif) {
+      btnCloseNotif.addEventListener('click', () => {
+        document.getElementById('notifModal').hidden = true;
+      });
+    }
+    const toggleNotif = document.getElementById('toggleNotif');
+    if (toggleNotif) {
+      toggleNotif.addEventListener('change', async () => {
+        if (toggleNotif.checked) {
+          if (!('Notification' in window)) {
+            toggleNotif.checked = false;
+            showToast('Browser alerts not supported here — use Calendar (.ics) below!');
+            return;
+          }
+          const perm = await Notification.requestPermission();
+          if (perm !== 'granted') {
+            toggleNotif.checked = false;
+            prefs.notifEnabled = false;
+            savePrefs();
+            updateNotifUI();
+            showToast('Permission blocked — allow notifications or use Calendar (.ics).');
+            return;
+          }
+          prefs.notifEnabled = true;
+          savePrefs();
+          updateNotifUI();
+          showToast(`Alerts ON (${prefs.notifLead} min before class)`);
+          checkClassNotifications();
+        } else {
+          prefs.notifEnabled = false;
+          savePrefs();
+          updateNotifUI();
+          showToast('Browser alerts turned off');
+        }
+      });
+    }
+    document.querySelectorAll('#notifLeadChoices .choice-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#notifLeadChoices .choice-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        prefs.notifLead = Number(btn.dataset.lead) || 10;
+        savePrefs();
+        showToast(`Reminder set to ${prefs.notifLead} min before class`);
+      });
+    });
+    const btnTestNotif = document.getElementById('btnTestNotif');
+    if (btnTestNotif) {
+      btnTestNotif.addEventListener('click', async () => {
+        if ('Notification' in window && Notification.permission === 'default') {
+          await Notification.requestPermission();
+        }
+        await fireBrowserNotification(
+          'Sem 6 IT · Test Alert',
+          `Reminders are active! You'll be alerted ${prefs.notifLead} min before your next class.`
+        );
+        updateNotifUI();
+      });
+    }
+    const btnExportICS = document.getElementById('btnExportICS');
+    if (btnExportICS) {
+      btnExportICS.addEventListener('click', exportICS);
+    }
+
     // PWA install prompt event
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredInstallPrompt = e;
       document.getElementById('nativeInstallWrap').hidden = false;
     });
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('notifToast');
+    if (!el) return;
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.hidden = true; }, 3200);
+  }
+
+  function updateNotifUI() {
+    const btn = document.getElementById('btnNotif');
+    if (btn) btn.classList.toggle('btn-notif-on', Boolean(prefs.notifEnabled));
+    const status = document.getElementById('notifPermStatus');
+    if (!status) return;
+    if (!('Notification' in window)) {
+      status.textContent = 'Not supported in this browser — use Calendar (.ics)';
+    } else if (Notification.permission === 'denied') {
+      status.textContent = 'Blocked in browser settings — use Calendar (.ics)';
+    } else if (prefs.notifEnabled && Notification.permission === 'granted') {
+      status.textContent = `Active — reminding ${prefs.notifLead} min before class`;
+    } else {
+      status.textContent = 'Alerts work while app/tab is open or active';
+    }
+  }
+
+  function openNotifModal() {
+    const toggle = document.getElementById('toggleNotif');
+    if (toggle) toggle.checked = Boolean(prefs.notifEnabled && 'Notification' in window && Notification.permission === 'granted');
+    document.querySelectorAll('#notifLeadChoices .choice-btn').forEach(b => {
+      b.classList.toggle('active', Number(b.dataset.lead) === Number(prefs.notifLead || 10));
+    });
+    updateNotifUI();
+    document.getElementById('notifModal').hidden = false;
+  }
+
+  async function fireBrowserNotification(title, body) {
+    if ('Notification' in window && Notification.permission === 'granted') {
+      try {
+        if ('serviceWorker' in navigator) {
+          const reg = await navigator.serviceWorker.getRegistration();
+          if (reg && reg.showNotification) {
+            await reg.showNotification(title, {
+              body,
+              icon: './assets/icon-192.png',
+              badge: './assets/icon-192.png',
+              tag: 'sem6-class-alert',
+              renotify: true
+            });
+            showToast(body);
+            return;
+          }
+        }
+        new Notification(title, { body, icon: './assets/icon-192.png' });
+        showToast(body);
+        return;
+      } catch {}
+    }
+    showToast(`${title}: ${body}`);
+  }
+
+  function checkClassNotifications() {
+    if (!prefs.notifEnabled || previewOverride) return;
+    if (!('Notification' in window) || Notification.permission !== 'granted') return;
+    const now = getNow();
+    const todayClasses = getResolvedDay(now.day);
+    const lead = Number(prefs.notifLead || 10);
+    const dateStamp = new Date().toISOString().slice(0, 10);
+    const sentKey = 'sem6_last_notif_key';
+
+    for (const c of todayClasses) {
+      const diff = c.startMin - now.minutes;
+      if (diff > 0 && diff <= lead) {
+        const key = `${dateStamp}|${c.subjKey}|${c.startMin}`;
+        if (localStorage.getItem(sentKey) === key) return;
+        localStorage.setItem(sentKey, key);
+        fireBrowserNotification(
+          `${c.short} in ${diff} min`,
+          `${c.isLab ? 'LAB' : 'Lecture'} · Room ${c.room} · ${c.facultyFull}`
+        );
+        return;
+      }
+    }
+  }
+
+  function exportICS() {
+    // First occurrence per weekday on or after 2027-01-01 (Friday)
+    const firstDates = {
+      Monday: '20270104',
+      Tuesday: '20270105',
+      Wednesday: '20270106',
+      Thursday: '20270107',
+      Friday: '20270101',
+      Saturday: '20270102'
+    };
+    const rruleDay = {
+      Monday: 'MO', Tuesday: 'TU', Wednesday: 'WE',
+      Thursday: 'TH', Friday: 'FR', Saturday: 'SA'
+    };
+    const pad2 = (n) => String(n).padStart(2, '0');
+    const toHHMMSS = (m) => `${pad2(Math.floor(m / 60))}${pad2(m % 60)}00`;
+    const esc = (s) => String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,');
+    const lead = Number(prefs.notifLead || 10);
+
+    const lines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//GCET//Sem6 IT Spider-Verse Timetable//EN',
+      'CALSCALE:GREGORIAN',
+      'METHOD:PUBLISH',
+      'X-WR-CALNAME:Sem 6 IT Timetable',
+      'X-WR-TIMEZONE:Asia/Kolkata'
+    ];
+
+    DAYS.forEach((day) => {
+      const classes = getResolvedDay(day);
+      classes.forEach((c, idx) => {
+        const dtStart = `${firstDates[day]}T${toHHMMSS(c.startMin)}`;
+        const dtEnd = `${firstDates[day]}T${toHHMMSS(c.endMin)}`;
+        lines.push(
+          'BEGIN:VEVENT',
+          `UID:sem6-${day.toLowerCase()}-${idx}-${c.subjKey}@gcet-timetable`,
+          `DTSTART;TZID=Asia/Kolkata:${dtStart}`,
+          `DTEND;TZID=Asia/Kolkata:${dtEnd}`,
+          `RRULE:FREQ=WEEKLY;BYDAY=${rruleDay[day]}`,
+          `SUMMARY:${esc(`${c.short}${c.isLab ? ' (Lab)' : ''}`)}`,
+          `LOCATION:${esc(c.room)}`,
+          `DESCRIPTION:${esc(`${c.name} | Faculty: ${c.facultyFull}`)}`,
+          'BEGIN:VALARM',
+          `TRIGGER:-PT${lead}M`,
+          'ACTION:DISPLAY',
+          `DESCRIPTION:${esc(`${c.short} starts in ${lead} min — Room ${c.room}`)}`,
+          'END:VALARM',
+          'END:VEVENT'
+        );
+      });
+    });
+
+    lines.push('END:VCALENDAR');
+    const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `sem6-it-${prefs.batch}-${prefs.pe.toLowerCase()}.ics`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast(`Calendar downloaded (${lead} min reminders)! Open to import.`);
   }
 
   // Register Service Worker for offline GitHub Pages PWA
@@ -930,6 +1152,7 @@
   const params = new URLSearchParams(window.location.search);
   const startView = params.get('view');
   renderAll();
+  updateNotifUI();
   if (['week', 'day', 'widget'].includes(startView)) {
     setView(startView);
   } else if (window.innerWidth <= 640) {
@@ -943,5 +1166,7 @@
   }
 
   registerSW();
+  checkClassNotifications();
   setInterval(updateLiveStatus, 15000);
+  setInterval(checkClassNotifications, 30000);
 })();

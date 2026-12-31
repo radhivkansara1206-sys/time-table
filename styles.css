@@ -2136,4 +2136,54 @@ html, body {
   letter-spacing: 0.04em;
 }
 
+/* Notification Controls & Toast */
+.choice-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+#notifLeadChoices .choice-btn {
+  text-align: center;
+  font-family: var(--font-hud);
+  font-weight: 700;
+}
+.btn-notif-on {
+  border-color: rgba(253, 224, 71, 0.7) !important;
+  box-shadow: 0 0 12px rgba(253, 224, 71, 0.3), 2.5px 2.5px 0 #020617 !important;
+}
+.btn-test-notif {
+  width: 100%;
+  justify-content: center;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  padding: 10px;
+}
+.btn-calendar-export {
+  width: 100%;
+  justify-content: center;
+  background: linear-gradient(135deg, #10b981, #047857);
+  padding: 10px;
+}
+.notif-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+}
+.notif-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  z-index: 130;
+  background: rgba(12, 18, 32, 0.96);
+  color: #fff;
+  border: 2px solid var(--spidey-red);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 3px 3px 0 #020617;
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  max-width: calc(100vw - 28px);
+  text-align: center;
+  animation: fadeSlideUp 0.25s ease both;
+}
+.notif-toast[hidden] { display: none; }
+
+
 
