@@ -308,13 +308,12 @@ const SCHEDULE = {
 
   Wednesday: [
     {
-      slotStart: 2, slotEnd: 3, kind: 'lab',
-      batches: {
-        '1A08': { subject: 'AWD', room: 'D303A', faculty: 'VP' },
-        '1B08': { subject: 'CVIP', room: 'D303D', faculty: 'KR' },
-        '1C08': { subject: 'CVIP', room: 'D303E', faculty: 'KP' }
-      },
-      electiveNote: 'Listed as PE Lab in PDF (AWD for 1A08, CVIP for 1B08/1C08)'
+      slotStart: 2, slotEnd: 3, kind: 'peLab',
+      peLabs: [
+        { pe: 'AWD', batch: '1A08', subject: 'AWD', room: 'D303A', faculty: 'VP' },
+        { pe: 'CVIP', batch: '1B08', subject: 'CVIP', room: 'D303D', faculty: 'KR' },
+        { pe: 'CVIP', batch: '1C08', subject: 'CVIP', room: 'D303E', faculty: 'KP' }
+      ]
     },
     {
       slotStart: 5, slotEnd: 6, kind: 'lab',
@@ -345,11 +344,11 @@ const SCHEDULE = {
       subject: 'ML', faculty: 'KP', room: 'A314'
     },
     {
-      slotStart: 2, slotEnd: 3, kind: 'electiveLab',
-      electiveLabs: {
-        CVIP: { subject: 'CVIP', batch: '1A08', room: 'D203E', faculty: 'KR' },
-        DMBI: { subject: 'DMBI', batch: '1A08', room: 'D203B', faculty: 'SB' }
-      }
+      slotStart: 2, slotEnd: 3, kind: 'peLab',
+      peLabs: [
+        { pe: 'CVIP', batch: '1A08', subject: 'CVIP', room: 'D203E', faculty: 'KR' },
+        { pe: 'DMBI', batch: '1A08', subject: 'DMBI', room: 'D203B', faculty: 'SB' }
+      ]
     },
     {
       slotStart: 5, slotEnd: 6, kind: 'lab',
@@ -388,8 +387,8 @@ const SCHEDULE = {
       subject: 'INS', faculty: 'DVM', room: 'A314'
     },
     {
-      slotStart: 7, slotEnd: 7, kind: 'oe',
-      subject: 'OE_LAB', faculty: '', room: 'Batch A · OE Lab'
+      slotStart: 7, slotEnd: 7, kind: 'oe', optionalOELab: true,
+      subject: 'OE_LAB', faculty: '', room: 'OE Lab'
     },
     {
       slotStart: 8, slotEnd: 8, kind: 'oe',

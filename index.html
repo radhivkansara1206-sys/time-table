@@ -283,49 +283,74 @@
     </div>
   </div>
 
-  <!-- Customize Settings Modal (for Classmates!) -->
+  <!-- Customize / Pre-Install Onboarding Modal (for Classmates!) -->
   <div class="modal-backdrop" id="settingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
     <div class="modal-card comic-panel">
       <button class="modal-close" id="btnCloseSettings" aria-label="Close settings">✕</button>
       <div class="modal-header-simple">
-        <span class="comic-tag">PERSONALIZE</span>
-        <h3 id="settingsTitle">Your Sem 6 Loadout</h3>
-        <p>Saved automatically on your phone so classmates can customize their own batch & electives.</p>
+        <span class="comic-tag" id="settingsTag">STEP 1 · SETUP</span>
+        <h3 id="settingsTitle">Choose Your Sem 6 Subjects</h3>
+        <p>Pick your exact batch & electives — only <strong>your</strong> classes and labs will be shown (saved on your phone before you pin it!).</p>
       </div>
       <div class="settings-form">
         <div class="form-group">
-          <label for="selectBatch">Lab Batch (Div A)</label>
+          <label>1. Regular Core Lab Batch (Div A)</label>
           <div class="choice-row" id="batchChoices">
-            <button type="button" class="choice-btn" data-batch="1A08">1A08</button>
-            <button type="button" class="choice-btn" data-batch="1B08">1B08</button>
-            <button type="button" class="choice-btn" data-batch="1C08">1C08</button>
-            <button type="button" class="choice-btn" data-batch="1D08">1D08</button>
+            <button type="button" class="choice-btn" data-batch="1A08">A (1A08)</button>
+            <button type="button" class="choice-btn" data-batch="1B08">B (1B08)</button>
+            <button type="button" class="choice-btn" data-batch="1C08">C (1C08)</button>
+            <button type="button" class="choice-btn" data-batch="1D08">D (1D08)</button>
           </div>
         </div>
 
         <div class="form-group">
-          <label>Professional Elective (PE)</label>
+          <label>2. Professional Elective (PE) Subject</label>
           <div class="choice-row choice-col" id="peChoices">
             <button type="button" class="choice-btn" data-pe="DMBI">
-              <strong>DMBI</strong> · Data Mining & Business Intelligence (SB, A315)
+              <strong>DMBI</strong> · Data Mining &amp; Business Intelligence (SB, A315)
             </button>
             <button type="button" class="choice-btn" data-pe="AWD">
               <strong>AWD</strong> · Advanced Web Development (VP, A119)
             </button>
             <button type="button" class="choice-btn" data-pe="CVIP">
-              <strong>CVIP</strong> · Computer Vision & Image Processing (KR, A314)
+              <strong>CVIP</strong> · Computer Vision &amp; Image Processing (KR, A314)
             </button>
           </div>
         </div>
 
         <div class="form-group">
-          <label for="inputOE">Open Elective (OE) Name</label>
-          <input type="text" id="inputOE" class="comic-input" placeholder="Supply Chain Management" maxlength="48" />
+          <label>3. PE Lab Batch (separate from core batch)</label>
+          <div class="choice-row" id="peBatchChoices">
+            <button type="button" class="choice-btn" data-pebatch="1A08">Batch A</button>
+            <button type="button" class="choice-btn" data-pebatch="1B08">Batch B</button>
+            <button type="button" class="choice-btn" data-pebatch="1C08">Batch C</button>
+            <button type="button" class="choice-btn" data-pebatch="1D08">Batch D</button>
+          </div>
         </div>
 
         <div class="form-group">
-          <label for="inputOERoom">OE Room / Location (optional)</label>
-          <input type="text" id="inputOERoom" class="comic-input" placeholder="e.g. A314 or Check Notice" maxlength="24" />
+          <label for="inputOE">4. Open Elective (OE)</label>
+          <div class="oe-quick-chips" id="oeQuickChips">
+            <button type="button" class="oe-chip" data-oe="Supply Chain Management" data-oeroom="Batch A" data-oelab="false">Supply Chain Mgmt (No Lab)</button>
+            <button type="button" class="oe-chip" data-oe="Open Elective" data-oeroom="Check Notice" data-oelab="true">Other OE (With Lab)</button>
+          </div>
+          <input type="text" id="inputOE" class="comic-input" placeholder="e.g. Supply Chain Management" maxlength="48" />
+        </div>
+
+        <div class="form-group">
+          <label for="inputOERoom">OE Batch / Room (optional)</label>
+          <input type="text" id="inputOERoom" class="comic-input" placeholder="e.g. Batch A" maxlength="24" />
+        </div>
+
+        <div class="form-group toggle-row">
+          <div>
+            <strong>My OE has a Friday Lab</strong>
+            <div class="tiny-note">Off for Supply Chain Management (lectures only)</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggleOELab" />
+            <span class="slider"></span>
+          </label>
         </div>
 
         <div class="form-group toggle-row">
@@ -340,8 +365,8 @@
         </div>
 
         <div class="form-actions">
-          <button type="button" class="action-btn btn-reset" id="btnResetDefaults">Reset Defaults</button>
-          <button type="button" class="action-btn btn-save" id="btnSaveSettings">Save Loadout ⚡</button>
+          <button type="button" class="action-btn btn-reset" id="btnResetDefaults">Reset</button>
+          <button type="button" class="action-btn btn-save" id="btnSaveSettings">Show My Timetable ⚡</button>
         </div>
       </div>
     </div>

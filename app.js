@@ -4,14 +4,17 @@
    ============================================================ */
 
 (() => {
-  const STORAGE_KEY = 'sem6_spiderverse_prefs_v2';
+  const STORAGE_KEY = 'sem6_spiderverse_prefs_v3';
 
   const DEFAULT_PREFS = {
     batch: '1D08',
     pe: 'DMBI',
+    peBatch: '1A08',
     oeName: 'Supply Chain Management',
     oeRoom: 'Batch A',
-    sfx: true
+    hasOELab: false,
+    sfx: true,
+    setupDone: false
   };
 
   let prefs = loadPrefs();
@@ -78,6 +81,9 @@
 
   // Resolve a schedule entry into a display object for the user's current batch & PE
   function resolveEntry(entry) {
+    // Hide optional Friday OE lab when student's OE has lectures only (e.g. Supply Chain Management)
+    if (entry.optionalOELab && !prefs.hasOELab) return null;
+
     const startSlot = TIME_SLOTS[entry.slotStart];
     const endSlot = TIME_SLOTS[entry.slotEnd];
     const timeRange = `${startSlot.label.split('–')[0].trim()} – ${endSlot.label.split('–')[1].trim()}`;
@@ -85,7 +91,7 @@
     let subjKey = entry.subject;
     let room = entry.room || '';
     let faculty = entry.faculty || '';
-    let isLab = entry.kind === 'lab' || entry.kind === 'electiveLab' || entry.subject === 'OE_LAB' || entry.subject === 'MINOR_LAB';
+    let isLab = entry.kind === 'lab' || entry.kind === 'peLab' || entry.kind === 'electiveLab' || entry.subject === 'OE_LAB' || entry.subject === 'MINOR_LAB';
     let extraNote = entry.note || '';
 
     if (entry.kind === 'elective') {
@@ -100,7 +106,16 @@
       subjKey = pick.subject;
       room = pick.room;
       faculty = pick.faculty;
-      if (entry.electiveNote) extraNote = entry.electiveNote;
+      extraNote = `Core Batch ${prefs.batch}`;
+    } else if (entry.kind === 'peLab') {
+      const pick = (entry.peLabs || []).find(
+        (item) => item.pe === prefs.pe && item.batch === prefs.peBatch
+      );
+      if (!pick) return null;
+      subjKey = pick.subject;
+      room = pick.room;
+      faculty = pick.faculty;
+      extraNote = `PE Batch ${pick.batch}`;
     } else if (entry.kind === 'electiveLab') {
       const pick = entry.electiveLabs[prefs.pe];
       if (!pick) return null;
@@ -661,16 +676,24 @@
     document.getElementById('detailModal').hidden = false;
   }
 
-  function openSettingsModal() {
+  function openSettingsModal(isFirstVisit = false) {
+    document.getElementById('settingsTag').textContent = isFirstVisit ? 'STEP 1 · SETUP' : 'PERSONALIZE';
     document.querySelectorAll('#batchChoices .choice-btn').forEach(b => {
       b.classList.toggle('active', b.dataset.batch === prefs.batch);
     });
     document.querySelectorAll('#peChoices .choice-btn').forEach(b => {
       b.classList.toggle('active', b.dataset.pe === prefs.pe);
     });
+    document.querySelectorAll('#peBatchChoices .choice-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.pebatch === prefs.peBatch);
+    });
     document.getElementById('inputOE').value = prefs.oeName;
     document.getElementById('inputOERoom').value = prefs.oeRoom;
+    document.getElementById('toggleOELab').checked = Boolean(prefs.hasOELab);
     document.getElementById('toggleSFX').checked = prefs.sfx;
+    document.querySelectorAll('#oeQuickChips .oe-chip').forEach(c => {
+      c.classList.toggle('active', c.dataset.oe.toLowerCase() === (prefs.oeName || '').toLowerCase());
+    });
     document.getElementById('settingsModal').hidden = false;
   }
 
@@ -712,7 +735,7 @@
 
     // Settings triggers
     ['btnSettings', 'btnOpenSettingsBatch', 'btnOpenSettingsPE', 'btnOpenSettingsOE'].forEach((id) => {
-      document.getElementById(id).addEventListener('click', openSettingsModal);
+      document.getElementById(id).addEventListener('click', () => openSettingsModal(false));
     });
 
     // Choice buttons inside settings modal
@@ -728,15 +751,34 @@
         btn.classList.add('active');
       });
     });
+    document.querySelectorAll('#peBatchChoices .choice-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#peBatchChoices .choice-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+    document.querySelectorAll('#oeQuickChips .oe-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('#oeQuickChips .oe-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        document.getElementById('inputOE').value = chip.dataset.oe;
+        document.getElementById('inputOERoom').value = chip.dataset.oeroom;
+        document.getElementById('toggleOELab').checked = chip.dataset.oelab === 'true';
+      });
+    });
 
     document.getElementById('btnSaveSettings').addEventListener('click', () => {
       const b = document.querySelector('#batchChoices .choice-btn.active');
       const p = document.querySelector('#peChoices .choice-btn.active');
+      const pb = document.querySelector('#peBatchChoices .choice-btn.active');
       prefs.batch = b ? b.dataset.batch : '1D08';
       prefs.pe = p ? p.dataset.pe : 'DMBI';
+      prefs.peBatch = pb ? pb.dataset.pebatch : '1A08';
       prefs.oeName = document.getElementById('inputOE').value.trim() || 'Supply Chain Management';
       prefs.oeRoom = document.getElementById('inputOERoom').value.trim() || 'Batch A';
+      prefs.hasOELab = document.getElementById('toggleOELab').checked;
       prefs.sfx = document.getElementById('toggleSFX').checked;
+      prefs.setupDone = true;
       savePrefs();
       document.getElementById('settingsModal').hidden = true;
       popSFX('SAVED!', '#10b981', window.innerWidth * 0.5, window.innerHeight * 0.3);
@@ -746,7 +788,7 @@
     document.getElementById('btnResetDefaults').addEventListener('click', () => {
       prefs = { ...DEFAULT_PREFS };
       savePrefs();
-      openSettingsModal();
+      openSettingsModal(true);
       renderAll();
     });
 
@@ -845,6 +887,11 @@
   } else if (window.innerWidth <= 640) {
     // On small phones, start on the crisp Today agenda view for immediate usability
     setView('day');
+  }
+
+  // On first visit (before pinning/installing), ask student for their batch, PE & OE
+  if (!prefs.setupDone && startView !== 'widget') {
+    setTimeout(() => openSettingsModal(true), 250);
   }
 
   registerSW();

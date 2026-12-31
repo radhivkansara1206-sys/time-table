@@ -1618,14 +1618,42 @@ html, body {
   text-align: left;
   transition: background 0.15s, border-color 0.15s, color 0.15s;
 }
-#batchChoices .choice-btn {
+#batchChoices .choice-btn,
+#peBatchChoices .choice-btn {
   text-align: center;
   font-family: var(--font-hud);
   font-weight: 700;
+  font-size: 0.76rem;
 }
 .choice-btn.active {
   background: rgba(226, 54, 54, 0.24);
   border-color: var(--spidey-red);
+  color: #fff;
+}
+
+.oe-quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.oe-chip {
+  appearance: none;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1.5px solid rgba(16, 185, 129, 0.42);
+  color: #6ee7b7;
+  font-family: var(--font-hud);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.oe-chip:hover,
+.oe-chip.active {
+  background: rgba(16, 185, 129, 0.3);
+  border-color: #34d399;
   color: #fff;
 }
 
