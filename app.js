@@ -27,6 +27,39 @@
   let previewOverride = null; // { day: 'Monday', minutes: 675 }
   let deferredInstallPrompt = null;
   let dailyQuoteOffset = 0;
+  let pendingImport = null;
+
+  // Keep snapshot of the built-in Sem 6 IT Div A timetable so users can revert anytime
+  const DEFAULT_DATA = {
+    meta: { ...META },
+    days: [...DAYS],
+    timeSlots: [...TIME_SLOTS],
+    subjects: { ...SUBJECTS },
+    faculty: { ...FACULTY },
+    schedule: { ...SCHEDULE }
+  };
+
+  function applyTimetableDataset(ds) {
+    const src = ds || DEFAULT_DATA;
+    DAYS.length = 0;
+    DAYS.push(...(src.days || DEFAULT_DATA.days));
+    TIME_SLOTS.length = 0;
+    TIME_SLOTS.push(...(src.timeSlots || DEFAULT_DATA.timeSlots));
+    Object.keys(SUBJECTS).forEach((k) => delete SUBJECTS[k]);
+    Object.assign(SUBJECTS, src.subjects || DEFAULT_DATA.subjects);
+    Object.keys(FACULTY).forEach((k) => delete FACULTY[k]);
+    Object.assign(FACULTY, src.faculty || DEFAULT_DATA.faculty);
+    Object.keys(SCHEDULE).forEach((k) => delete SCHEDULE[k]);
+    Object.assign(SCHEDULE, src.schedule || DEFAULT_DATA.schedule);
+    Object.assign(META, src.meta || DEFAULT_DATA.meta);
+  }
+
+  if (window.PDFTimetableImporter) {
+    const savedTT = window.PDFTimetableImporter.loadSavedImport();
+    if (savedTT && savedTT.schedule && savedTT.timeSlots) {
+      applyTimetableDataset(savedTT);
+    }
+  }
 
   function loadPrefs() {
     try {
@@ -95,7 +128,7 @@
     let subjKey = entry.subject;
     let room = entry.room || '';
     let faculty = entry.faculty || '';
-    let isLab = entry.kind === 'lab' || entry.kind === 'peLab' || entry.kind === 'electiveLab' || entry.subject === 'OE_LAB' || entry.subject === 'MINOR_LAB';
+    let isLab = entry.kind === 'lab' || entry.kind === 'peLab' || entry.kind === 'electiveLab' || entry.kind === 'importedLab' || entry.subject === 'OE_LAB' || entry.subject === 'MINOR_LAB';
     let extraNote = entry.note || '';
 
     if (entry.kind === 'elective') {
@@ -975,6 +1008,111 @@
     const btnExportICS = document.getElementById('btnExportICS');
     if (btnExportICS) {
       btnExportICS.addEventListener('click', exportICS);
+    }
+
+    // PDF Importer Modal triggers
+    const btnOpenImportPDF = document.getElementById('btnOpenImportPDF');
+    const importModal = document.getElementById('importModal');
+    const importStatus = document.getElementById('importStatus');
+    const importPreviewCard = document.getElementById('importPreviewCard');
+    const pdfFileInput = document.getElementById('pdfFileInput');
+    const pdfDropzone = document.getElementById('pdfDropzone');
+    const resetImportedWrap = document.getElementById('resetImportedWrap');
+
+    function showImportStatus(msg, isError = false) {
+      if (!importStatus) return;
+      importStatus.textContent = msg;
+      importStatus.hidden = false;
+      importStatus.classList.toggle('is-error', isError);
+    }
+
+    async function handlePdfFile(file) {
+      if (!file || !window.PDFTimetableImporter) return;
+      importPreviewCard.hidden = true;
+      showImportStatus('Reading PDF timetable on your device...');
+      try {
+        const parsed = await window.PDFTimetableImporter.parsePdfFile(file);
+        pendingImport = parsed;
+        document.getElementById('impPrevTitle').textContent =
+          `${parsed.meta.program} ${parsed.meta.semester} ${parsed.meta.division}`.trim() || 'Imported Timetable';
+        document.getElementById('impPrevStats').textContent =
+          `Found ${parsed.days.length} days, ${parsed.timeSlots.length} time slots, ${parsed.totalClasses} classes, and ${Object.keys(parsed.subjects).length} subjects.`;
+        importPreviewCard.hidden = false;
+        showImportStatus('PDF parsed successfully! Review above and tap "Use This Timetable".');
+      } catch (err) {
+        pendingImport = null;
+        showImportStatus(err.message || 'Could not parse this PDF.', true);
+      }
+    }
+
+    if (btnOpenImportPDF && importModal) {
+      btnOpenImportPDF.addEventListener('click', () => {
+        document.getElementById('settingsModal').hidden = true;
+        importStatus.hidden = true;
+        importPreviewCard.hidden = true;
+        if (resetImportedWrap && window.PDFTimetableImporter) {
+          resetImportedWrap.hidden = !window.PDFTimetableImporter.loadSavedImport();
+        }
+        importModal.hidden = false;
+      });
+    }
+    const btnCloseImport = document.getElementById('btnCloseImport');
+    if (btnCloseImport && importModal) {
+      btnCloseImport.addEventListener('click', () => { importModal.hidden = true; });
+    }
+    if (pdfFileInput) {
+      pdfFileInput.addEventListener('change', (e) => handlePdfFile(e.target.files[0]));
+    }
+    if (pdfDropzone) {
+      ['dragenter', 'dragover'].forEach((ev) => {
+        pdfDropzone.addEventListener(ev, (e) => { e.preventDefault(); pdfDropzone.classList.add('is-drag'); });
+      });
+      ['dragleave', 'drop'].forEach((ev) => {
+        pdfDropzone.addEventListener(ev, (e) => { e.preventDefault(); pdfDropzone.classList.remove('is-drag'); });
+      });
+      pdfDropzone.addEventListener('drop', (e) => {
+        const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        handlePdfFile(f);
+      });
+    }
+    const btnApplyImportedTT = document.getElementById('btnApplyImportedTT');
+    if (btnApplyImportedTT) {
+      btnApplyImportedTT.addEventListener('click', () => {
+        if (!pendingImport || !window.PDFTimetableImporter) return;
+        window.PDFTimetableImporter.saveImport(pendingImport);
+        applyTimetableDataset(pendingImport);
+        activeDay = DAYS.includes(getTodayName()) ? getTodayName() : DAYS[0];
+        importModal.hidden = true;
+        renderAll();
+        showToast('Imported PDF timetable is now active!');
+      });
+    }
+    const btnDownloadImportedJSON = document.getElementById('btnDownloadImportedJSON');
+    if (btnDownloadImportedJSON) {
+      btnDownloadImportedJSON.addEventListener('click', () => {
+        if (!pendingImport) return;
+        const blob = new Blob([JSON.stringify(pendingImport, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'timetable-imported.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Exported timetable-imported.json');
+      });
+    }
+    const btnRevertDefaultTT = document.getElementById('btnRevertDefaultTT');
+    if (btnRevertDefaultTT) {
+      btnRevertDefaultTT.addEventListener('click', () => {
+        if (window.PDFTimetableImporter) window.PDFTimetableImporter.clearImport();
+        applyTimetableDataset(DEFAULT_DATA);
+        activeDay = getTodayName();
+        importModal.hidden = true;
+        renderAll();
+        showToast('Switched back to Sem 6 IT (Div A)');
+      });
     }
 
     // PWA install prompt event

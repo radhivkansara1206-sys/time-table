@@ -2185,5 +2185,73 @@ html, body {
 }
 .notif-toast[hidden] { display: none; }
 
+/* PDF Timetable Importer Modal */
+.import-entry-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.btn-import-open {
+  background: linear-gradient(135deg, #0284c7, #0369a1);
+  flex-shrink: 0;
+}
+.pdf-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  text-align: center;
+  padding: 22px 16px;
+  border-radius: 14px;
+  border: 2px dashed rgba(56, 189, 248, 0.55);
+  background: rgba(2, 132, 199, 0.08);
+  cursor: pointer;
+  transition: background 0.18s, border-color 0.18s;
+}
+.pdf-dropzone:hover,
+.pdf-dropzone.is-drag {
+  background: rgba(2, 132, 199, 0.18);
+  border-color: #38bdf8;
+}
+.pdf-dz-icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+.import-status {
+  padding: 10px 12px;
+  border-radius: 9px;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #bae6fd;
+}
+.import-status.is-error {
+  background: rgba(226, 54, 54, 0.16);
+  border-color: rgba(226, 54, 54, 0.5);
+  color: #fecaca;
+}
+.import-preview-card {
+  padding: 12px;
+  border-radius: 11px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1.5px solid rgba(16, 185, 129, 0.45);
+}
+.imp-prev-title {
+  font-family: var(--font-hud);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #6ee7b7;
+}
+.imp-prev-stats {
+  margin-top: 4px;
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  line-height: 1.45;
+}
+
+
 
 

@@ -1,9 +1,10 @@
-const CACHE_NAME = 'sem6-spiderverse-tt-v8';
+const CACHE_NAME = 'sem6-spiderverse-tt-v9';
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
   './data.js',
+  './pdf-importer.js',
   './app.js',
   './manifest.json',
   './assets/hero-bg.jpg',

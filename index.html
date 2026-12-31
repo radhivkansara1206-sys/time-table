@@ -338,6 +338,16 @@
           <button type="button" class="action-btn btn-reset" id="btnResetDefaults">Reset</button>
           <button type="button" class="action-btn btn-save" id="btnSaveSettings">Show My Timetable ⚡</button>
         </div>
+
+        <div class="notif-divider"></div>
+
+        <div class="import-entry-row">
+          <div>
+            <strong>Different Class?</strong>
+            <div class="tiny-note">Upload your own college PDF timetable to auto-generate!</div>
+          </div>
+          <button type="button" class="action-btn btn-import-open" id="btnOpenImportPDF">📄 Import PDF</button>
+        </div>
       </div>
     </div>
   </div>
@@ -429,10 +439,49 @@
     </div>
   </div>
 
+  <!-- Import Any Class PDF Timetable Modal -->
+  <div class="modal-backdrop" id="importModal" hidden role="dialog" aria-modal="true" aria-labelledby="importTitle">
+    <div class="modal-card comic-panel">
+      <button class="modal-close" id="btnCloseImport" aria-label="Close PDF import modal">✕</button>
+      <div class="modal-header-simple">
+        <span class="comic-tag">MULTI-CLASS</span>
+        <h3 id="importTitle">Import Timetable PDF</h3>
+        <p>Upload any digital college timetable PDF (GCET/CVM format) — processed 100% on your device, nothing is uploaded to a server.</p>
+      </div>
+      <div class="settings-form">
+        <label class="pdf-dropzone" id="pdfDropzone" for="pdfFileInput">
+          <input type="file" id="pdfFileInput" accept="application/pdf,.pdf" hidden />
+          <span class="pdf-dz-icon">📄</span>
+          <strong>Tap to choose PDF timetable</strong>
+          <span class="tiny-note">Digital PDFs exported from Excel / Word work best</span>
+        </label>
+
+        <div class="import-status" id="importStatus" hidden></div>
+
+        <div class="import-preview-card" id="importPreviewCard" hidden>
+          <div class="imp-prev-title" id="impPrevTitle">Detected Timetable</div>
+          <div class="imp-prev-stats" id="impPrevStats"></div>
+          <div class="form-actions" style="margin-top:10px;">
+            <button type="button" class="action-btn btn-reset" id="btnDownloadImportedJSON">Export JSON</button>
+            <button type="button" class="action-btn btn-save" id="btnApplyImportedTT">Use This Timetable ⚡</button>
+          </div>
+        </div>
+
+        <div id="resetImportedWrap" hidden>
+          <div class="notif-divider" style="margin-bottom:10px;"></div>
+          <button type="button" class="action-btn btn-reset" style="width:100%;justify-content:center;" id="btnRevertDefaultTT">
+            ↩ Switch Back to Sem 6 IT (Div A)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Subtle In-App Toast Notification -->
   <div id="notifToast" class="notif-toast" hidden role="status" aria-live="polite"></div>
 
   <script src="./data.js"></script>
+  <script src="./pdf-importer.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>
