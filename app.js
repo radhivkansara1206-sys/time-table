@@ -4,7 +4,7 @@
    ============================================================ */
 
 (() => {
-  const STORAGE_KEY = 'sem6_spiderverse_prefs_v3';
+  const STORAGE_KEY = 'sem6_spiderverse_prefs_v4';
 
   const DEFAULT_PREFS = {
     batch: '1D08',
@@ -13,6 +13,7 @@
     oeName: 'Supply Chain Management',
     oeRoom: 'Batch A',
     hasOELab: false,
+    hasIOT: true,
     sfx: true,
     setupDone: false
   };
@@ -124,6 +125,9 @@
       faculty = pick.faculty;
       extraNote = `Batch ${pick.batch} · PE Lab`;
     }
+
+    // Hide Internet of Things lectures & labs when student opted for NPTEL instead
+    if (!prefs.hasIOT && subjKey === 'IOT') return null;
 
     const base = SUBJECTS[subjKey];
     if (!base) return null;
@@ -612,10 +616,17 @@
       el.className = `sub-pill${isSelected ? ' is-selected' : ''}`;
       el.style.borderLeftColor = hero.color;
       const displayName = key === 'OE' ? prefs.oeName : s.name;
+      const isIOTOmitted = key === 'IOT' && !prefs.hasIOT;
+      if (isIOTOmitted) el.style.opacity = '0.5';
+      const typeLabel = isIOTOmitted
+        ? 'NPTEL (OMITTED)'
+        : s.type === 'Prof. Elective'
+          ? (key === prefs.pe ? '★ YOUR PE' : 'PE')
+          : s.type;
       el.innerHTML = `
         <div class="sub-pill-code">
           <span>${s.code}</span>
-          <span>${s.type === 'Prof. Elective' ? (key === prefs.pe ? '★ YOUR PE' : 'PE') : s.type}</span>
+          <span>${typeLabel}</span>
         </div>
         <div class="sub-pill-name">${displayName}</div>
         <div class="sub-pill-meta">L-T-P-C: ${s.ltpc} · Hero: ${hero.name}</div>
@@ -687,6 +698,9 @@
     document.querySelectorAll('#peBatchChoices .choice-btn').forEach(b => {
       b.classList.toggle('active', b.dataset.pebatch === prefs.peBatch);
     });
+    document.querySelectorAll('#iotChoices .choice-btn').forEach(b => {
+      b.classList.toggle('active', (b.dataset.iot === 'true') === Boolean(prefs.hasIOT));
+    });
     document.getElementById('inputOE').value = prefs.oeName;
     document.getElementById('inputOERoom').value = prefs.oeRoom;
     document.getElementById('toggleOELab').checked = Boolean(prefs.hasOELab);
@@ -757,6 +771,12 @@
         btn.classList.add('active');
       });
     });
+    document.querySelectorAll('#iotChoices .choice-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#iotChoices .choice-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
     document.querySelectorAll('#oeQuickChips .oe-chip').forEach((chip) => {
       chip.addEventListener('click', () => {
         document.querySelectorAll('#oeQuickChips .oe-chip').forEach(c => c.classList.remove('active'));
@@ -771,9 +791,11 @@
       const b = document.querySelector('#batchChoices .choice-btn.active');
       const p = document.querySelector('#peChoices .choice-btn.active');
       const pb = document.querySelector('#peBatchChoices .choice-btn.active');
+      const iotBtn = document.querySelector('#iotChoices .choice-btn.active');
       prefs.batch = b ? b.dataset.batch : '1D08';
       prefs.pe = p ? p.dataset.pe : 'DMBI';
       prefs.peBatch = pb ? pb.dataset.pebatch : '1A08';
+      prefs.hasIOT = iotBtn ? iotBtn.dataset.iot === 'true' : true;
       prefs.oeName = document.getElementById('inputOE').value.trim() || 'Supply Chain Management';
       prefs.oeRoom = document.getElementById('inputOERoom').value.trim() || 'Batch A';
       prefs.hasOELab = document.getElementById('toggleOELab').checked;
