@@ -607,9 +607,10 @@
     subWrap.innerHTML = '';
     facWrap.innerHTML = '';
 
-    const keys = ['INS', 'ML', 'IOT', 'MPR', 'DMBI', 'AWD', 'CVIP', 'OE'];
+    const keys = ['INS', 'ML', 'IOT', 'MPR', prefs.pe, 'OE'];
     keys.forEach((key) => {
       const s = SUBJECTS[key];
+      if (!s) return;
       const hero = HERO_CHARACTERS[s.hero];
       const isSelected = key === prefs.pe || key === 'OE';
       const el = document.createElement('div');
@@ -621,8 +622,10 @@
       const typeLabel = isIOTOmitted
         ? 'NPTEL (OMITTED)'
         : s.type === 'Prof. Elective'
-          ? (key === prefs.pe ? '★ YOUR PE' : 'PE')
-          : s.type;
+          ? '★ YOUR PE'
+          : key === 'OE'
+            ? '★ YOUR OE'
+            : s.type;
       el.innerHTML = `
         <div class="sub-pill-code">
           <span>${s.code}</span>
@@ -634,12 +637,19 @@
       subWrap.appendChild(el);
     });
 
-    Object.entries(FACULTY).forEach(([abbr, full]) => {
-      const row = document.createElement('div');
-      row.className = 'fac-row';
-      row.innerHTML = `<strong>${abbr}</strong> ${full}`;
-      facWrap.appendChild(row);
-    });
+    const excludedFaculty = new Set();
+    if (prefs.pe !== 'AWD') excludedFaculty.add('VP');
+    if (prefs.pe !== 'CVIP') excludedFaculty.add('KR');
+    if (prefs.pe !== 'DMBI') excludedFaculty.add('SB');
+
+    Object.entries(FACULTY)
+      .filter(([abbr]) => !excludedFaculty.has(abbr))
+      .forEach(([abbr, full]) => {
+        const row = document.createElement('div');
+        row.className = 'fac-row';
+        row.innerHTML = `<strong>${abbr}</strong> ${full}`;
+        facWrap.appendChild(row);
+      });
   }
 
   // View Switcher
