@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sem6-spiderverse-tt-v5';
+const CACHE_NAME = 'sem6-spiderverse-tt-v6';
 const ASSETS = [
   './',
   './index.html',

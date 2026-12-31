@@ -61,54 +61,41 @@
 
   <!-- Main App Shell -->
   <div class="app-shell">
-    <!-- Top Command Header -->
+    <!-- Minimal Command Header -->
     <header class="top-header comic-panel" id="topHeader">
       <div class="brand">
         <img src="./assets/icon-192.png" alt="Spider-Verse Emblem" class="brand-icon" />
         <div class="brand-text">
-          <div class="brand-eyebrow">GCET · CVM UNIVERSITY · B.TECH IT</div>
-          <h1 class="brand-title">SEM 6 <span class="accent-red">TIMETABLE</span></h1>
+          <h1 class="brand-title">SEM 6 <span class="accent-red">IT</span></h1>
+          <button class="brand-sub-chip" id="btnOpenSettingsBatch" title="Change Batch & Electives">
+            <span id="pillBatch">1D08</span> · <span id="pillPE">DMBI · A</span> · <span id="pillOE">SCM</span> ✎
+          </button>
         </div>
-      </div>
-
-      <div class="header-meta-pills" id="activeConfigBadges">
-        <button class="meta-pill pill-batch" id="btnOpenSettingsBatch" title="Change Batch">
-          <span class="pill-label">BATCH</span>
-          <strong id="pillBatch">1D08</strong>
-        </button>
-        <button class="meta-pill pill-pe" id="btnOpenSettingsPE" title="Change Professional Elective">
-          <span class="pill-label">PE</span>
-          <strong id="pillPE">DMBI</strong>
-        </button>
-        <button class="meta-pill pill-oe" id="btnOpenSettingsOE" title="Change Open Elective">
-          <span class="pill-label">OE</span>
-          <strong id="pillOE">SCM</strong>
-        </button>
       </div>
 
       <div class="header-actions">
         <div class="view-switcher" role="tablist" aria-label="View mode">
           <button class="view-btn active" data-view="week" id="tabWeek" role="tab" aria-selected="true">
-            <span class="v-icon">▦</span><span class="v-text">Week</span>
+            <span class="v-text">Week</span>
           </button>
           <button class="view-btn" data-view="day" id="tabDay" role="tab" aria-selected="false">
-            <span class="v-icon">☰</span><span class="v-text">Today</span>
+            <span class="v-text">Today</span>
           </button>
           <button class="view-btn" data-view="widget" id="tabWidget" role="tab" aria-selected="false">
-            <span class="v-icon">◈</span><span class="v-text">Widget</span>
+            <span class="v-text">Widget</span>
           </button>
         </div>
 
-        <button class="action-btn btn-settings" id="btnSettings" aria-label="Personalize electives and batch" title="Customize Batch & Electives">
-          ⚙ <span>Customize</span>
-        </button>
-        <button class="action-btn btn-install" id="btnInstall" aria-label="Add to phone home screen" title="Add to Phone Home Screen">
-          ＋ <span>Add Widget</span>
-        </button>
+        <button class="action-btn btn-icon-only btn-settings" id="btnSettings" aria-label="Customize subjects and batch" title="Customize Subjects">⚙</button>
+        <button class="action-btn btn-install" id="btnInstall" aria-label="Add to phone home screen" title="Add to Home Screen">＋ <span>Pin</span></button>
       </div>
     </header>
 
-    <!-- Live Now / Next Mission Ticker -->
+    <!-- Hidden hooks kept for existing JS bindings (cleanly unified into brand-sub-chip) -->
+    <span id="btnOpenSettingsPE" hidden></span>
+    <span id="btnOpenSettingsOE" hidden></span>
+
+    <!-- Compact Live Now Strip -->
     <section class="live-banner comic-panel" id="liveBanner" aria-label="Live class status">
       <div class="live-left">
         <div class="live-hero-avatar" id="liveHeroAvatar">
@@ -118,11 +105,11 @@
           <div class="live-status-row">
             <span class="status-badge" id="liveStatusBadge">
               <span class="pulse-dot"></span>
-              <span id="liveStatusText">CHECKING TIME...</span>
+              <span id="liveStatusText">CHECKING...</span>
             </span>
             <span class="live-clock" id="liveClock">--:--</span>
           </div>
-          <h2 class="live-subject" id="liveSubject">Loading Sem 6 Mission...</h2>
+          <h2 class="live-subject" id="liveSubject">Loading...</h2>
           <div class="live-submeta" id="liveSubmeta"></div>
           <div class="progress-wrap" id="liveProgressWrap" hidden>
             <div class="progress-bar" id="liveProgressBar"></div>
@@ -132,19 +119,17 @@
 
       <div class="live-right">
         <div class="next-box" id="nextBox">
-          <div class="next-eyebrow">NEXT UP</div>
+          <div class="next-eyebrow">NEXT</div>
           <div class="next-title" id="nextTitle">—</div>
           <div class="next-meta" id="nextMeta">—</div>
         </div>
-        <button class="sim-toggle-btn" id="btnTimePreview" title="Preview live status at another time">
-          🕒 Preview
-        </button>
+        <button class="sim-toggle-btn" id="btnTimePreview" title="Preview another time" aria-label="Preview time">🕒</button>
       </div>
     </section>
 
-    <!-- Preview Time Control Bar (hidden unless opened) -->
+    <!-- Preview Time Control Bar (hidden unless toggled) -->
     <div class="preview-bar comic-panel" id="previewBar" hidden>
-      <span class="preview-label">⚡ TIME-TRAVEL PREVIEW:</span>
+      <span class="preview-label">PREVIEW:</span>
       <select id="previewDay" aria-label="Preview day">
         <option value="Monday">Monday</option>
         <option value="Tuesday">Tuesday</option>
@@ -155,116 +140,85 @@
       </select>
       <input type="time" id="previewTime" value="11:15" aria-label="Preview time" />
       <button class="mini-btn" id="btnApplyPreview">Jump</button>
-      <button class="mini-btn mini-btn-ghost" id="btnResetPreview">Live Now</button>
+      <button class="mini-btn mini-btn-ghost" id="btnResetPreview">Live</button>
     </div>
 
-    <!-- Main Workspace Layout: Content + Character Side Rail -->
-    <div class="workspace" id="workspace">
-      <main class="main-stage">
-        <!-- WEEKLY MATRIX VIEW -->
-        <section class="view-section active" id="viewWeek" aria-label="Weekly Timetable Grid">
-          <div class="section-toolbar">
-            <div class="toolbar-title">
-              <span class="comic-tag">DIV A · ROOM A314</span>
-              <span class="toolbar-sub">Effective 01 Jan 2027 · Even Sem 2026–27</span>
-            </div>
-            <div class="legend-strip" id="legendStrip">
-              <span class="leg-item leg-ins"><i></i>INS</span>
-              <span class="leg-item leg-ml"><i></i>ML</span>
-              <span class="leg-item leg-iot"><i></i>IOT</span>
-              <span class="leg-item leg-mpr"><i></i>MPR</span>
-              <span class="leg-item leg-pe"><i></i>PE</span>
-              <span class="leg-item leg-oe"><i></i>OE</span>
-              <span class="leg-item leg-minor"><i></i>Minor</span>
-            </div>
-          </div>
+    <!-- Compact Inline Character Filter Strip -->
+    <div class="hero-strip" aria-label="Filter by character">
+      <div class="hero-cards" id="heroCards"></div>
+      <button class="rail-clear" id="btnClearHero" hidden>Show All</button>
+    </div>
 
-          <div class="grid-scroll comic-panel">
-            <div class="tt-grid" id="ttGrid"></div>
-          </div>
-          <p class="grid-hint">Tip: Click any lecture or lab card for full faculty, room & credit details. Click a hero card to highlight their subjects!</p>
-        </section>
+    <!-- Full-Width Main Stage -->
+    <main class="main-stage">
+      <!-- WEEKLY MATRIX VIEW -->
+      <section class="view-section active" id="viewWeek" aria-label="Weekly Timetable Grid">
+        <div class="grid-scroll comic-panel">
+          <div class="tt-grid" id="ttGrid"></div>
+        </div>
+      </section>
 
-        <!-- DAY AGENDA VIEW -->
-        <section class="view-section" id="viewDay" aria-label="Daily Agenda View">
-          <div class="day-tabs" id="dayTabs" role="tablist" aria-label="Select day"></div>
-          <div class="day-timeline" id="dayTimeline"></div>
-        </section>
+      <!-- DAY AGENDA VIEW -->
+      <section class="view-section" id="viewDay" aria-label="Daily Agenda View">
+        <div class="day-tabs" id="dayTabs" role="tablist" aria-label="Select day"></div>
+        <div class="day-timeline" id="dayTimeline"></div>
+      </section>
 
-        <!-- COMPACT PHONE WIDGET VIEW -->
-        <section class="view-section" id="viewWidget" aria-label="Phone Home Screen Widget View">
-          <div class="widget-shell">
-            <div class="widget-card comic-panel">
-              <div class="widget-card-bg" id="widgetHeroBg"></div>
-              <div class="widget-card-content">
-                <div class="widget-top-row">
-                  <div class="widget-brand">
-                    <img src="./assets/icon-192.png" alt="" />
-                    <span>SEM 6 · <strong id="wBatch">1D08</strong></span>
-                  </div>
-                  <span class="widget-day-chip" id="wDayChip">MON</span>
+      <!-- COMPACT PHONE WIDGET VIEW -->
+      <section class="view-section" id="viewWidget" aria-label="Phone Home Screen Widget View">
+        <div class="widget-shell">
+          <div class="widget-card comic-panel">
+            <div class="widget-card-bg" id="widgetHeroBg"></div>
+            <div class="widget-card-content">
+              <div class="widget-top-row">
+                <div class="widget-brand">
+                  <img src="./assets/icon-192.png" alt="" />
+                  <span>SEM 6 · <strong id="wBatch">1D08</strong></span>
                 </div>
+                <span class="widget-day-chip" id="wDayChip">MON</span>
+              </div>
 
-                <div class="widget-now-block">
-                  <div class="widget-now-label" id="wNowLabel">LIVE NOW</div>
-                  <div class="widget-now-title" id="wNowTitle">—</div>
-                  <div class="widget-now-meta" id="wNowMeta">—</div>
-                  <div class="widget-progress-track" id="wProgressTrack" hidden>
-                    <div class="widget-progress-fill" id="wProgressFill"></div>
-                  </div>
-                </div>
-
-                <div class="widget-divider"></div>
-
-                <div class="widget-up-next">
-                  <div class="w-list-heading">TODAY'S MISSION LOG</div>
-                  <div class="w-mission-list" id="wMissionList"></div>
-                </div>
-
-                <div class="widget-footer-row">
-                  <span id="wElectiveSummary">PE: DMBI · OE: SCM</span>
-                  <button class="w-mini-action" id="btnWidgetShare">Pin to Home ↗</button>
+              <div class="widget-now-block">
+                <div class="widget-now-label" id="wNowLabel">LIVE NOW</div>
+                <div class="widget-now-title" id="wNowTitle">—</div>
+                <div class="widget-now-meta" id="wNowMeta">—</div>
+                <div class="widget-progress-track" id="wProgressTrack" hidden>
+                  <div class="widget-progress-fill" id="wProgressFill"></div>
                 </div>
               </div>
+
+              <div class="widget-divider"></div>
+
+              <div class="widget-up-next">
+                <div class="w-list-heading">TODAY</div>
+                <div class="w-mission-list" id="wMissionList"></div>
+              </div>
+
+              <div class="widget-footer-row">
+                <span id="wElectiveSummary">PE: DMBI · OE: SCM</span>
+                <button class="w-mini-action" id="btnWidgetShare">Pin ↗</button>
+              </div>
             </div>
-            <p class="widget-tip">Open this tab on your phone and tap <strong>Add to Home Screen</strong> to launch straight into your live Sem 6 widget!</p>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <!-- Compact Subject Directory Strip -->
-        <section class="directory-section comic-panel" id="directorySection">
-          <div class="dir-header">
-            <h3 class="dir-title">⚡ SUBJECT & FACULTY ROSTER</h3>
-            <span class="dir-meta">HOD: Dr. Nikhil Gondaliya · Principal: Dr. Kaushik Nath</span>
-          </div>
+      <!-- Collapsed Subject & Faculty Info Accordion -->
+      <details class="directory-accordion comic-panel" id="directorySection">
+        <summary class="dir-summary">
+          <span>Subjects &amp; Faculty Info</span>
+          <span class="dir-chev">▾</span>
+        </summary>
+        <div class="dir-content">
           <div class="subject-cards" id="subjectCards"></div>
-          <details class="faculty-details">
-            <summary>View Full Faculty Abbreviations Directory</summary>
-            <div class="faculty-grid" id="facultyGrid"></div>
-          </details>
-        </section>
-      </main>
-
-      <!-- Character Side Rail (Spider-Man, Thor, Iron Man, Doctor Doom) -->
-      <aside class="hero-rail" aria-label="Marvel character filters">
-        <div class="rail-header">
-          <span class="rail-title">HERO FILTER</span>
-          <button class="rail-clear" id="btnClearHero" hidden>Reset</button>
+          <div class="faculty-grid" id="facultyGrid"></div>
         </div>
-        <div class="hero-cards" id="heroCards"></div>
-        <div class="rail-footer-card comic-panel">
-          <img src="./assets/hero-bg.jpg" alt="Marvel Squad Art" class="rail-banner-img" />
-          <div class="rail-footer-text">
-            <strong>SHARE WITH CLASS</strong>
-            <p>Classmates can switch their own Batch (1A08–1D08) & Elective (DMBI/AWD/CVIP) anytime!</p>
-          </div>
-        </div>
-      </aside>
-    </div>
+      </details>
+    </main>
 
     <footer class="app-footer">
-      <span>GCET · B.Tech IT Sem 6 (Div A) · Prepared by Mr. Rahul Patel / Ms. Komal Rohit</span>
-      <span>Spider-Verse Fan Theme · Offline PWA Ready for GitHub Pages</span>
+      <span>GCET · B.Tech IT Sem 6 (Div A)</span>
+      <span>Effective 01 Jan 2027</span>
     </footer>
   </div>
 
